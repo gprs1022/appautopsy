@@ -1,11 +1,11 @@
 ---
-name: appxray-compare
-description: Compares two or more analyzed applications, producing a normalized capability matrix, workflow comparison, UX gaps, and architecture differences. Triggered by /appxray-compare.
+name: appautopsy-compare
+description: Compares two or more analyzed applications, producing a normalized capability matrix, workflow comparison, UX gaps, and architecture differences. Triggered by /appautopsy-compare.
 ---
 
-# AppXRay: Multi-Application Comparison
+# AppAutopsy: Multi-Application Comparison
 
-Use this skill when the user runs `/appxray-compare` or asks to compare two or more applications that have been observed, decompiled, or analyzed.
+Use this skill when the user runs `/appautopsy-compare` or asks to compare two or more applications that have been observed, decompiled, or analyzed.
 
 ## Procedure
 

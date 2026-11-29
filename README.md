@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" alt="AppXRay Logo" width="160" height="160">
+  <img src="assets/logo.png" alt="AppAutopsy Logo" width="160" height="160">
 </p>
 
-<h1 align="center">AppXRay</h1>
+<h1 align="center">AppAutopsy</h1>
 
 <p align="center">
   <strong>Evidence-First Application Intelligence & Reverse-Engineering Plugin for Antigravity</strong><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gprs1022/appxray"><img src="https://img.shields.io/badge/GitHub-gprs1022%2Fappxray-blue?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/gprs1022/appautopsy"><img src="https://img.shields.io/badge/GitHub-gprs1022%2Fappautopsy-blue?logo=github" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <a href="plugin.json"><img src="https://img.shields.io/badge/Antigravity-Plugin%20v0.1.0-cyan.svg" alt="Antigravity Plugin"></a>
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web-orange.svg" alt="Platforms">
@@ -20,7 +20,7 @@
 
 ## ⚡ Overview
 
-**AppXRay** is an agentic intelligence plugin built specifically for **Google Antigravity**. It orchestrates evidence-backed inspection of mobile and web applications to help developers, product managers, and security researchers:
+**AppAutopsy** is an agentic intelligence plugin built specifically for **Google Antigravity**. It orchestrates evidence-backed inspection of mobile and web applications to help developers, product managers, and security researchers:
 
 - 🔍 **Discover & Enumerate**: Detect installed third-party apps on connected Android devices/emulators with version and APK path resolution.
 - 🧩 **Deconstruct Workflows**: Extract onboarding paths, authentication states, transaction flows, and hidden edge cases.
@@ -36,15 +36,15 @@ Run the single command below for your operating system:
 
 ### 🪟 Windows (PowerShell)
 ```powershell
-irm https://raw.githubusercontent.com/gprs1022/appxray/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.ps1 | iex
 ```
 
 ### 🍎 macOS & 🐧 Linux (Bash)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gprs1022/appxray/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.sh | bash
 ```
 
-*That's it!* The installer clones AppXRay directly into your Antigravity global plugins directory (`~/.gemini/config/plugins/appxray`), configures permissions, and immediately activates all slash commands (`/appxray`, `/appxray-discover`, `/appxray-compare`, `/appxray-blueprint`) inside Antigravity without needing a restart.
+*That's it!* The installer clones AppAutopsy directly into your Antigravity global plugins directory (`~/.gemini/config/plugins/appautopsy`), configures permissions, and immediately activates all slash commands (`/appautopsy`, `/appautopsy-discover`, `/appautopsy-compare`, `/appautopsy-blueprint`) inside Antigravity without needing a restart.
 
 ---
 
@@ -53,30 +53,30 @@ curl -fsSL https://raw.githubusercontent.com/gprs1022/appxray/main/install.sh | 
 ### Global Antigravity Plugin (Manual Clone)
 ```bash
 # Windows (PowerShell)
-git clone https://github.com/gprs1022/appxray.git "$HOME\.gemini\config\plugins\appxray"
+git clone https://github.com/gprs1022/appautopsy.git "$HOME\.gemini\config\plugins\appautopsy"
 
 # macOS / Linux (Bash)
-git clone https://github.com/gprs1022/appxray.git ~/.gemini/config/plugins/appxray
+git clone https://github.com/gprs1022/appautopsy.git ~/.gemini/config/plugins/appautopsy
 ```
 
 ### Project-Scoped Plugin (Single Workspace Only)
-To install AppXRay only in your current repository:
+To install AppAutopsy only in your current repository:
 ```bash
-git clone https://github.com/gprs1022/appxray.git .agents/skills/appxray
+git clone https://github.com/gprs1022/appautopsy.git .agents/skills/appautopsy
 ```
 
 ---
 
 ## 🎮 Slash Commands Guide
 
-AppXRay exposes 4 dedicated slash commands in the Antigravity chat:
+AppAutopsy exposes 4 dedicated slash commands in the Antigravity chat:
 
 | Slash Command | Purpose | When to Use |
 |---|---|---|
-| `/appxray` | **Full End-to-End Analysis** | Use when you want a complete, evidence-led inspection of a single app, producing an exhaustive analysis report. |
-| `/appxray-discover` | **Device Package Discovery** | Use to enumerate installed 3rd-party Android apps on your connected device or emulator with versions and accessible APK paths. |
-| `/appxray-compare` | **Multi-App Comparison** | Use when you have 2 or more target apps and want a normalized feature matrix, UX teardown, and competitive delta. |
-| `/appxray-blueprint` | **New Product Blueprint** | Use to generate an MVP architecture, feature roadmap, pricing hypothesis, and 12-month unit economics model. |
+| `/appautopsy` | **Full End-to-End Analysis** | Use when you want a complete, evidence-led inspection of a single app, producing an exhaustive analysis report. |
+| `/appautopsy-discover` | **Device Package Discovery** | Use to enumerate installed 3rd-party Android apps on your connected device or emulator with versions and accessible APK paths. |
+| `/appautopsy-compare` | **Multi-App Comparison** | Use when you have 2 or more target apps and want a normalized feature matrix, UX teardown, and competitive delta. |
+| `/appautopsy-blueprint` | **New Product Blueprint** | Use to generate an MVP architecture, feature roadmap, pricing hypothesis, and 12-month unit economics model. |
 
 ---
 
@@ -89,9 +89,9 @@ AppXRay exposes 4 dedicated slash commands in the Antigravity chat:
 3. Accept the RSA fingerprint prompt on your device screen.
 4. In Antigravity, type:
    ```text
-   /appxray-discover
+   /appautopsy-discover
    ```
-   *AppXRay automatically runs the native discovery script (`android-discover.ps1` on Windows or `android-discover.sh` on Linux/macOS) and prints an interactive inventory table:*
+   *AppAutopsy automatically runs the native discovery script (`android-discover.ps1` on Windows or `android-discover.sh` on Linux/macOS) and prints an interactive inventory table:*
 
    | PACKAGE | VERSION | APK_PATHS |
    |---|---|---|
@@ -104,9 +104,9 @@ AppXRay exposes 4 dedicated slash commands in the Antigravity chat:
 
 Type:
 ```text
-/appxray
+/appautopsy
 ```
-Provide the app package ID or APK file path. AppXRay will:
+Provide the app package ID or APK file path. AppAutopsy will:
 1. Verify assessment authorization and confirm the target boundary.
 2. Inspect the APK structure (manifest, activities, services, permissions, network security configs).
 3. If [REA](https://github.com/morluto/rea) is connected, leverage advanced decompilation tools (`inspect_android_package`, focused class/method analyzers).
@@ -118,9 +118,9 @@ Provide the app package ID or APK file path. AppXRay will:
 
 Type:
 ```text
-/appxray-compare
+/appautopsy-compare
 ```
-Specify the apps to contrast (e.g., `App A vs App B`). AppXRay builds:
+Specify the apps to contrast (e.g., `App A vs App B`). AppAutopsy builds:
 - A standardized **Feature Matrix** (`present`, `partial`, `not observed`, `unknown`).
 - Side-by-side journey comparison (Onboarding, Checkout, Error Recovery).
 - UX ergonomics and friction analysis.
@@ -132,9 +132,9 @@ Specify the apps to contrast (e.g., `App A vs App B`). AppXRay builds:
 
 Type:
 ```text
-/appxray-blueprint
+/appautopsy-blueprint
 ```
-AppXRay synthesizes all observed market evidence and constructs:
+AppAutopsy synthesizes all observed market evidence and constructs:
 - **Product Thesis**: Core value proposition and market wedge.
 - **MoSCoW MVP Roadmap**: Strict categorization of *Must-Have*, *Should-Have*, and *Later*.
 - **Technical Architecture**: Frontend client stack, backend services, database schema, offline caching.
@@ -148,12 +148,12 @@ AppXRay synthesizes all observed market evidence and constructs:
 
 ## 🔌 Optional REA (Reverse Engineer Anything) MCP Integration
 
-AppXRay integrates seamlessly with [REA (Reverse Engineer Anything)](https://github.com/morluto/rea) for advanced decompilation and class analysis:
+AppAutopsy integrates seamlessly with [REA (Reverse Engineer Anything)](https://github.com/morluto/rea) for advanced decompilation and class analysis:
 
 ```bash
 npx rea-agents setup
 ```
-Once configured, AppXRay automatically utilizes REA's advertised tools (`inspect_android_package`, `open_binary`, `open_bundle_resources`) when available, while preserving evidence references, digests, and confidence scores.
+Once configured, AppAutopsy automatically utilizes REA's advertised tools (`inspect_android_package`, `open_binary`, `open_bundle_resources`) when available, while preserving evidence references, digests, and confidence scores.
 
 ---
 
@@ -161,7 +161,7 @@ Once configured, AppXRay automatically utilizes REA's advertised tools (`inspect
 
 - **Explicit Authorization Only**: Analyze only software and devices you own or are expressly authorized to assess.
 - **No Sandbox Violation**: Never extracts protected `/data/data/<package>` private storage, tokens, or plaintext credentials.
-- **Zero Hallucination Policy**: Every claim in an AppXRay report is tagged with:
+- **Zero Hallucination Policy**: Every claim in an AppAutopsy report is tagged with:
   - `status`: `observed` | `inferred` | `unknown`
   - `confidence`: `high` | `medium` | `low`
   - `source_ref`: tool evidence ID, file path, or digest.
@@ -172,7 +172,7 @@ Once configured, AppXRay automatically utilizes REA's advertised tools (`inspect
 ## 📂 Plugin Structure
 
 ```text
-appxray/
+appautopsy/
 ├── plugin.json               # Antigravity plugin manifest
 ├── README.md                 # User documentation & execution guide
 ├── LICENSE                   # Open-source MIT license
@@ -182,18 +182,18 @@ appxray/
 │   ├── android-discover.sh   # Linux/macOS POSIX ADB discovery script
 │   └── android-discover.ps1  # Windows native PowerShell ADB discovery script
 ├── skills/
-│   ├── appxray/              # Main /appxray skill
+│   ├── appautopsy/              # Main /appautopsy skill
 │   │   ├── SKILL.md
 │   │   ├── references/       # Evidence model, REA notes, capability specs
 │   │   ├── scripts/          # Bundled discovery tooling
 │   │   └── templates/        # Analysis, comparison, blueprint templates
-│   ├── appxray-discover/     # /appxray-discover skill
+│   ├── appautopsy-discover/     # /appautopsy-discover skill
 │   │   ├── SKILL.md
 │   │   └── scripts/
-│   ├── appxray-compare/      # /appxray-compare skill
+│   ├── appautopsy-compare/      # /appautopsy-compare skill
 │   │   ├── SKILL.md
 │   │   └── templates/
-│   └── appxray-blueprint/    # /appxray-blueprint skill
+│   └── appautopsy-blueprint/    # /appautopsy-blueprint skill
 │       ├── SKILL.md
 │       └── templates/
 ```

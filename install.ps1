@@ -1,17 +1,17 @@
-# AppXRay 1-Click Installer for Windows
+# AppAutopsy 1-Click Installer for Windows
 # Usage in PowerShell:
-#   irm https://raw.githubusercontent.com/gprs1022/appxray/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.ps1 | iex
 
 $ErrorActionPreference = 'Stop'
 
 Write-Host "==========================================" -ForegroundColor Cyan
-Write-Host "         AppXRay Plugin Installer         " -ForegroundColor Cyan
+Write-Host "         AppAutopsy Plugin Installer         " -ForegroundColor Cyan
 Write-Host "  Application Intelligence for Antigravity" -ForegroundColor DarkCyan
 Write-Host "==========================================" -ForegroundColor Cyan
 
 $pluginsDir = Join-Path $HOME ".gemini\config\plugins"
-$targetDir = Join-Path $pluginsDir "appxray"
-$repoUrl = "https://github.com/gprs1022/appxray.git"
+$targetDir = Join-Path $pluginsDir "appautopsy"
+$repoUrl = "https://github.com/gprs1022/appautopsy.git"
 
 # 1. Ensure plugin directory exists
 if (-not (Test-Path $pluginsDir)) {
@@ -20,13 +20,13 @@ if (-not (Test-Path $pluginsDir)) {
 
 # 2. Clone or update repository
 if (Test-Path (Join-Path $targetDir ".git")) {
-    Write-Host "`nUpdating existing AppXRay installation..." -ForegroundColor Yellow
+    Write-Host "`nUpdating existing AppAutopsy installation..." -ForegroundColor Yellow
     git -C $targetDir pull --rebase
 } else {
     if (Test-Path $targetDir) {
         Remove-Item -Recurse -Force $targetDir
     }
-    Write-Host "`nCloning AppXRay into Antigravity plugins directory..." -ForegroundColor Green
+    Write-Host "`nCloning AppAutopsy into Antigravity plugins directory..." -ForegroundColor Green
     git clone $repoUrl $targetDir
 }
 
@@ -40,9 +40,9 @@ if ($adb) {
 }
 
 Write-Host "`nInstallation Complete! 🎉" -ForegroundColor Green
-Write-Host "AppXRay is now installed at: $targetDir" -ForegroundColor Cyan
+Write-Host "AppAutopsy is now installed at: $targetDir" -ForegroundColor Cyan
 Write-Host "`nYou can now open Antigravity and use these slash commands:" -ForegroundColor White
-Write-Host "  /appxray          - Full end-to-end application intelligence teardown" -ForegroundColor Gray
-Write-Host "  /appxray-discover - Enumerate 3rd-party apps & APKs on connected devices" -ForegroundColor Gray
-Write-Host "  /appxray-compare  - Side-by-side competitive matrix and UX teardown" -ForegroundColor Gray
-Write-Host "  /appxray-blueprint - Generate product thesis, MVP roadmap & economics" -ForegroundColor Gray
+Write-Host "  /appautopsy          - Full end-to-end application intelligence teardown" -ForegroundColor Gray
+Write-Host "  /appautopsy-discover - Enumerate 3rd-party apps & APKs on connected devices" -ForegroundColor Gray
+Write-Host "  /appautopsy-compare  - Side-by-side competitive matrix and UX teardown" -ForegroundColor Gray
+Write-Host "  /appautopsy-blueprint - Generate product thesis, MVP roadmap & economics" -ForegroundColor Gray

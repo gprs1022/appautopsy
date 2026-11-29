@@ -1,6 +1,6 @@
 {
-  "name": "appxray",
-  "displayName": "AppXRay",
+  "name": "appautopsy",
+  "displayName": "AppAutopsy",
   "version": "0.1.0",
   "description": "Evidence-first reverse engineering & app intelligence plugin for Android, iOS, and Web. Inspect workflows, extract business logic, compare apps, and generate practical product blueprints.",
   "logo": "assets/logo.png",
@@ -10,12 +10,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gprs1022/appxray.git"
+    "url": "https://github.com/gprs1022/appautopsy.git"
   },
-  "homepage": "https://github.com/gprs1022/appxray",
+  "homepage": "https://github.com/gprs1022/appautopsy",
   "suggestedPrompts": [
-    "/appxray-discover to list third-party apps and APK paths on my connected Android device",
-    "/appxray to run an evidence-based product and business logic analysis on an app",
-    "/appxray-compare to compare multiple apps and generate an MVP product blueprint"
+    "/appautopsy-discover to list third-party apps and APK paths on my connected Android device",
+    "/appautopsy to run an evidence-based product and business logic analysis on an app",
+    "/appautopsy-compare to compare multiple apps and generate an MVP product blueprint"
   ]
 }

@@ -1,35 +1,35 @@
 #!/usr/bin/env bash
-# AppXRay 1-Click Installer for macOS & Linux
+# AppAutopsy 1-Click Installer for macOS & Linux
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/gprs1022/appxray/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.sh | bash
 
 set -euo pipefail
 
 echo "=========================================="
-echo "         AppXRay Plugin Installer         "
+echo "         AppAutopsy Plugin Installer         "
 echo "  Application Intelligence for Antigravity"
 echo "=========================================="
 
 PLUGINS_DIR="${HOME}/.gemini/config/plugins"
-TARGET_DIR="${PLUGINS_DIR}/appxray"
-REPO_URL="https://github.com/gprs1022/appxray.git"
+TARGET_DIR="${PLUGINS_DIR}/appautopsy"
+REPO_URL="https://github.com/gprs1022/appautopsy.git"
 
 mkdir -p "${PLUGINS_DIR}"
 
 if [ -d "${TARGET_DIR}/.git" ]; then
-    echo "Updating existing AppXRay installation..."
+    echo "Updating existing AppAutopsy installation..."
     git -C "${TARGET_DIR}" pull --rebase
 else
     if [ -d "${TARGET_DIR}" ]; then
         rm -rf "${TARGET_DIR}"
     fi
-    echo "Cloning AppXRay into Antigravity plugins directory..."
+    echo "Cloning AppAutopsy into Antigravity plugins directory..."
     git clone "${REPO_URL}" "${TARGET_DIR}"
 fi
 
 chmod +x "${TARGET_DIR}/scripts/android-discover.sh"
-chmod +x "${TARGET_DIR}/skills/appxray/scripts/android-discover.sh"
-chmod +x "${TARGET_DIR}/skills/appxray-discover/scripts/android-discover.sh"
+chmod +x "${TARGET_DIR}/skills/appautopsy/scripts/android-discover.sh"
+chmod +x "${TARGET_DIR}/skills/appautopsy-discover/scripts/android-discover.sh"
 
 if command -v adb >/dev/null 2>&1; then
     echo "[OK] Android Debug Bridge (adb) found."
@@ -40,10 +40,10 @@ fi
 
 echo ""
 echo "Installation Complete! 🎉"
-echo "AppXRay is now active in Antigravity."
+echo "AppAutopsy is now active in Antigravity."
 echo ""
 echo "Available Slash Commands:"
-echo "  /appxray          - Full end-to-end application intelligence teardown"
-echo "  /appxray-discover - Enumerate 3rd-party apps & APKs on connected devices"
-echo "  /appxray-compare  - Side-by-side competitive matrix and UX teardown"
-echo "  /appxray-blueprint - Generate product thesis, MVP roadmap & economics"
+echo "  /appautopsy          - Full end-to-end application intelligence teardown"
+echo "  /appautopsy-discover - Enumerate 3rd-party apps & APKs on connected devices"
+echo "  /appautopsy-compare  - Side-by-side competitive matrix and UX teardown"
+echo "  /appautopsy-blueprint - Generate product thesis, MVP roadmap & economics"

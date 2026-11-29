@@ -1,11 +1,11 @@
 ---
-name: appxray-discover
-description: Discovers and enumerates installed third-party applications on connected Android devices or emulators, retrieving package IDs, version names, and accessible APK paths. Triggered by /appxray-discover.
+name: appautopsy-discover
+description: Discovers and enumerates installed third-party applications on connected Android devices or emulators, retrieving package IDs, version names, and accessible APK paths. Triggered by /appautopsy-discover.
 ---
 
-# AppXRay: Device Package Discovery
+# AppAutopsy: Device Package Discovery
 
-Use this skill when the user runs `/appxray-discover` or asks to discover, enumerate, or list installed applications on an Android device or emulator.
+Use this skill when the user runs `/appautopsy-discover` or asks to discover, enumerate, or list installed applications on an Android device or emulator.
 
 ## Procedure
 
@@ -31,7 +31,7 @@ Use this skill when the user runs `/appxray-discover` or asks to discover, enume
      - Application / Package ID
      - Version Name (if resolved)
      - APK Availability (paths available or inaccessible)
-   - Ask the user which app(s) they would like to inspect or analyze next using `/appxray`.
+   - Ask the user which app(s) they would like to inspect or analyze next using `/appautopsy`.
 
 ## Constraints & Guardrails
 - Only query third-party packages (`-3`).

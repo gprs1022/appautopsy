@@ -1,16 +1,16 @@
 ---
-name: appxray-blueprint
-description: Generates a product thesis, MVP scope, technical architecture, and economic feasibility blueprint (pricing, unit economics, break-even) for a new application. Triggered by /appxray-blueprint.
+name: appautopsy-blueprint
+description: Generates a product thesis, MVP scope, technical architecture, and economic feasibility blueprint (pricing, unit economics, break-even) for a new application. Triggered by /appautopsy-blueprint.
 ---
 
-# AppXRay: Product & Economic Blueprint
+# AppAutopsy: Product & Economic Blueprint
 
-Use this skill when the user runs `/appxray-blueprint` or asks to design a new application, product specification, MVP scope, or commercial feasibility plan based on competitive intelligence.
+Use this skill when the user runs `/appautopsy-blueprint` or asks to design a new application, product specification, MVP scope, or commercial feasibility plan based on competitive intelligence.
 
 ## Procedure
 
 1. **Intake & Scope**:
-   - Clarify the core problem, target audience, and primary competitive benchmarks (e.g. from prior `/appxray` or `/appxray-compare` analyses).
+   - Clarify the core problem, target audience, and primary competitive benchmarks (e.g. from prior `/appautopsy` or `/appautopsy-compare` analyses).
 
 2. **Blueprint Construction**:
    - **Product Thesis**: Core problem, value proposition, and unique market wedge.

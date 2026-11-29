@@ -1,8 +1,8 @@
 @echo off
-REM Double-click installer for AppXRay on Windows
-title AppXRay Plugin Setup for Antigravity
+REM Double-click installer for AppAutopsy on Windows
+title AppAutopsy Plugin Setup for Antigravity
 echo ==========================================
-echo         AppXRay Plugin Installer         
+echo         AppAutopsy Plugin Installer         
 echo  Application Intelligence for Antigravity
 echo ==========================================
 echo.
