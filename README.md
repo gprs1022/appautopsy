@@ -13,6 +13,7 @@
   <a href="https://github.com/gprs1022/appautopsy"><img src="https://img.shields.io/badge/GitHub-gprs1022%2Fappautopsy-blue?logo=github" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <a href="plugin.json"><img src="https://img.shields.io/badge/Antigravity-Plugin%20v0.1.0-cyan.svg" alt="Antigravity Plugin"></a>
+  <a href="https://www.agensi.io/"><img src="https://img.shields.io/badge/Agensi.io-Skills-purple.svg" alt="Agensi.io Skills"></a>
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web-orange.svg" alt="Platforms">
 </p>
 
@@ -64,6 +65,9 @@ To install AppAutopsy only in your current repository:
 ```bash
 git clone https://github.com/gprs1022/appautopsy.git .agents/skills/appautopsy
 ```
+
+### Standalone Skills (Agensi.io)
+Each AppAutopsy skill (`appautopsy`, `appautopsy-discover`, `appautopsy-compare`, `appautopsy-blueprint`) is self-contained with its own `SKILL.md`, scripts, references, and templates, and can also be installed individually via [Agensi.io](https://www.agensi.io/).
 
 ---
 
