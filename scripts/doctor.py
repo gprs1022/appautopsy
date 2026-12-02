@@ -97,8 +97,14 @@ def readiness(config=None):
                                capture_output=True, text=True, encoding='utf-8', timeout=30, env=env)
         checks = json.loads(probe.stdout)['scope_checks']
         rows['REA executable'] = ' '.join(command)
+        if rows.get('rea') == 'missing from PATH':
+            rows['rea'] = f'managed ({command[-1]})'
         for check in checks:
             rows['REA ' + check['name']] = 'ready' if check['ok'] else check.get('classification', 'unavailable')
+        if rows.get('jadx') == 'missing from PATH' and (jar.is_file() or rows.get('REA jadx') == 'ready'):
+            rows['jadx'] = f'managed ({jar})' if jar.is_file() else 'ready via REA jadx'
+        if rows.get('REA MCP') == 'registered' and rows.get('REA jadx') == 'ready':
+            rows['Provider and connection'] = 'ready (REA MCP registered, jadx ready)'
     except (OSError, RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError):
         rows['REA provider probe'] = 'unavailable'
     return rows
