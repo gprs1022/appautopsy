@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppAutopsy Intelligence Dashboard</title>
+  <!-- offline:chart -->
+  <!-- offline:mermaid -->
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2434;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --border: #d5dfec;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #04121f; border-color: var(--accent); font-weight: 600; }
+    main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 64px; }
+    .meta-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .meta-label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.6px; }
+    .meta-val { font-size: 14px; font-weight: 600; word-break: break-all; margin-top: 2px; }
+    .coverage-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin: 8px 0 4px;
+    }
+    .seg-obs { background: var(--green); }
+    .seg-inf { background: var(--amber); }
+    .seg-unk { background: var(--red); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04121f;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+    .card, .brand { min-width: 0; overflow-wrap: anywhere; }
+    [data-evidence] { cursor: pointer; }
+    [hidden] { display: none !important; }
+    #all-evidence { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 10px; }
+    .finding { display:grid; align-content:start; text-align:left; gap:8px; padding:15px; overflow-wrap:anywhere; }
+    .finding small { color:var(--muted); }
+    .finding strong { font-size:15px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin-top: 0; font-size: 16px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .pill-green { color: var(--green); border-color: var(--green); }
+    .pill-amber { color: var(--amber); border-color: var(--amber); }
+    .pill-red { color: var(--red); border-color: var(--red); }
+    .pill-accent { color: var(--accent); border-color: var(--accent); }
+    .ev-chip {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .chart-box { position: relative; height: 290px; }
+    .mermaid-wrap {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .slider-row { margin-bottom: 12px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .slider-row input[type="range"] { width: 100%; }
+    .kpi-num { font-size: 26px; font-weight: 700; color: var(--accent); }
+    pre.md-box {
+      white-space: pre-wrap;
+      background: var(--surface-2);
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: min(440px, 95vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 50;
+      padding: 20px;
+      overflow-y: auto;
+      transition: right 0.2s ease;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+    }
+    .drawer.open { right: 0; }
+    .drawer:not(.open) { display: none; }
+    @media (max-width: 600px) {
+      main { padding: 16px 12px 40px; }
+      header { position: static; padding: 12px; }
+      .grid-2, .grid-3, .meta-strip { grid-template-columns: minmax(0, 1fr); }
+      .chart-box { min-width: 0; overflow: hidden; }
+      .brand > div { min-width: 0; }
+    }
+    .drawer pre {
+      background: var(--surface-2);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    @media print {
+      header .actions, .tabs, .drawer { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">AppAutopsy</span>
+      <div>
+        <strong id="report-title">Application Intelligence Report</strong>
+        <div class="meta-label" id="report-subtitle"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button onclick="toggleTheme()">Toggle Theme</button>
+      <button onclick="downloadMarkdown()">Download .md</button>
+      <button class="btn-primary" onclick="window.print()">Print / PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="meta-strip" id="authenticity-strip"></section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-overview">Overview &amp; Graphs</button>
+      <button class="tab-btn" data-tab="tab-impact">Feature &amp; Logic Impact</button>
+      <button class="tab-btn" data-tab="tab-store">Store &amp; Financials</button>
+      <button class="tab-btn" data-tab="tab-blueprint">Blueprint &amp; Calculator</button>
+      <button class="tab-btn" data-tab="tab-md">Markdown Report</button>
+    </div>
+
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card"><h3>Evidence ledger</h3><div id="all-evidence"></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Evidence Coverage &amp; Authenticity</h3>
+          <div class="chart-box"><canvas id="coverageChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Feature &amp; Logic Impact Matrix</h3>
+          <div class="chart-box"><canvas id="impactChart"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>User Journey &amp; State Logic (Evidence-Tagged)</h3>
+        <div class="mermaid-wrap"><div class="mermaid" id="journey-diagram"></div></div>
+      </div>
+      <div class="card">
+        <h3>System Architecture</h3>
+        <div class="mermaid-wrap"><div class="mermaid" id="arch-diagram"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-impact" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;">Feature &amp; Business Logic Market Impact</h3>
+          <input id="matrix-filter" type="search" placeholder="Filter features or impact class..." style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature / Business Rule</th>
+                <th>Impact Class</th>
+                <th>Adoption</th>
+                <th>Review Signal</th>
+                <th>App Statuses</th>
+                <th>Proof</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-store" class="tab-panel">
+      <div class="grid-3" id="store-cards"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>2-Layer Monthly Revenue Estimate (USD)</h3>
+          <p class="meta-label">Layer B estimates are modeled from public store signals &amp; disclosed conversion benchmarks.</p>
+          <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>1★–2★ Review Pain-Point Proof</h3>
+          <div id="pain-points-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-blueprint" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Market Opportunity Scorecard</h3>
+          <div class="chart-box"><canvas id="scorecardChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Interactive Break-Even &amp; Unit Economics</h3>
+          <div class="slider-row">
+            <label><span>Price / User / Month</span><strong id="lbl-price">$12</strong></label>
+            <input id="sl-price" type="range" min="2" max="100" step="1" value="12" />
+          </div>
+          <div class="slider-row">
+            <label><span>Variable Cost / User</span><strong id="lbl-var">$1.5</strong></label>
+            <input id="sl-var" type="range" min="0" max="30" step="0.5" value="1.5" />
+          </div>
+          <div class="slider-row">
+            <label><span>Monthly Fixed Cost</span><strong id="lbl-fixed">$1500</strong></label>
+            <input id="sl-fixed" type="range" min="100" max="20000" step="100" value="1500" />
+          </div>
+          <div class="slider-row">
+            <label><span>Estimated CAC</span><strong id="lbl-cac">$18</strong></label>
+            <input id="sl-cac" type="range" min="1" max="150" step="1" value="18" />
+          </div>
+          <div class="grid-3" style="margin-top:14px;">
+            <div><div class="meta-label">Break-Even Users</div><div class="kpi-num" id="kpi-be">143</div></div>
+            <div><div class="meta-label">Contribution Margin</div><div class="kpi-num" id="kpi-cm">$10.50</div></div>
+            <div><div class="meta-label">CAC Payback</div><div class="kpi-num" id="kpi-pb">1.7 mo</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>12-Month Projection (Conservative vs Base vs Optimistic)</h3>
+        <div class="chart-box"><canvas id="projectionChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Grounded MVP Scope (Linked to Competitor Gaps)</h3>
+        <div id="mvp-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-md" class="tab-panel">
+      <div class="card">
+        <h3>Companion Markdown Report</h3>
+        <pre class="md-box" id="md-content"></pre>
+      </div>
+    </section>
+  </main>
+
+  <aside id="evidence-drawer" class="drawer" aria-label="Evidence details" inert>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 id="ev-id" style="margin:0;">Evidence</h3>
+      <button onclick="closeDrawer()">Close</button>
+    </div>
+    <div id="ev-meta" style="margin:10px 0;"></div>
+    <div class="meta-label">Source Reference</div>
+    <p id="ev-source" style="font-weight:600;word-break:break-all;"></p>
+    <div class="meta-label">Observed Snippet</div>
+    <pre id="ev-snippet"></pre>
+    <div class="meta-label">Limitation</div>
+    <p id="ev-limit"></p>
+  </aside>
+
+  <script>
+    const DATA = /*__APPAUTOPSY_DATA__*/{};
+    const REPORT_MD = /*__APPAUTOPSY_MD__*/"";
+
+    function escapeHTML(value) {
+      const node = document.createElement("span");
+      node.textContent = String(value);
+      return node.innerHTML.replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+
+    function storeLink(value) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:") return url.href;
+      } catch {}
+      return "";
+    }
+
+    const evidenceMap = Object.create(null);
+    (DATA.evidence || []).forEach(e => { evidenceMap[e.id] = e; });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    }
+
+    function downloadMarkdown() {
+      const blob = new Blob([REPORT_MD || "# AppAutopsy Report\n"], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "report.md";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    let evidenceTrigger;
+    function openEvidence(id) {
+      const ev = evidenceMap[id];
+      if (!ev) return;
+      document.getElementById("ev-id").textContent = `${ev.id}: ${ev.title || "Evidence"}`;
+      const cls = ev.status === "observed" ? "pill-green" : ev.status === "inferred" ? "pill-amber" : "pill-red";
+      document.getElementById("ev-meta").innerHTML = `<span class="pill ${cls}">${escapeHTML(ev.status)}</span><span class="pill pill-accent">confidence: ${escapeHTML(ev.confidence || "unknown")}</span>`;
+      document.getElementById("ev-source").textContent = ev.source_ref || "N/A";
+      if (ev.origin) {
+        document.getElementById("ev-source").textContent +=
+          ` · ${ev.origin.ledger} [${ev.origin.evidence_id}]`;
+      }
+      document.getElementById("ev-snippet").textContent = ev.snippet || "(no snippet recorded)";
+      document.getElementById("ev-limit").textContent = ev.limitation || "None";
+      document.getElementById("evidence-drawer").classList.add("open");
+      evidenceTrigger = document.activeElement;
+      document.getElementById("evidence-drawer").inert = false;
+      document.querySelector("#evidence-drawer button").focus();
+    }
+
+    function closeDrawer() {
+      document.getElementById("evidence-drawer").classList.remove("open");
+      document.getElementById("evidence-drawer").inert = true;
+      evidenceTrigger?.focus();
+    }
+
+    function evChips(ids) {
+      return (ids || []).map(id => `<button class="ev-chip" data-evidence="${escapeHTML(id)}">${escapeHTML(id)}</button>`).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      const chip = event.target.closest("[data-evidence]");
+      if (chip) openEvidence(chip.dataset.evidence);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeDrawer();
+    });
+
+    function initDashboard() {
+      document.getElementById("all-evidence").innerHTML = Object.values(evidenceMap).map(ev =>
+        `<button class="finding" data-evidence="${escapeHTML(ev.id)}"><small>${escapeHTML(ev.id)} · ${escapeHTML(ev.status)}</small><strong>${escapeHTML(ev.title || ev.id)}</strong><small>${escapeHTML(ev.limitation || "")}</small></button>`
+      ).join("");
+      const tabs = {
+        "tab-impact": DATA.feature_matrix?.length,
+        "tab-store": DATA.apps?.some(a => a.store_metrics || a.financial_model || a.review_pain_points?.length),
+        "tab-blueprint": DATA.blueprint
+      };
+      for (const [id, available] of Object.entries(tabs)) {
+        if (!available) {
+          document.querySelector(`[data-tab="${id}"]`).hidden = true;
+          document.getElementById(id).hidden = true;
+        }
+      }
+      for (const [id, available] of Object.entries({
+        impactChart: DATA.feature_matrix?.length,
+        "journey-diagram": DATA.diagrams?.journey_mermaid,
+        "arch-diagram": DATA.diagrams?.architecture_mermaid,
+        scorecardChart: DATA.blueprint?.opportunity_scorecard,
+        projectionChart: DATA.blueprint?.economics?.projections_12m?.length,
+        "sl-price": DATA.blueprint?.economics
+      })) {
+        if (!available) document.getElementById(id).closest(".card").hidden = true;
+      }
+      document.getElementById("report-title").textContent = DATA.title || "AppAutopsy Intelligence Report";
+      document.getElementById("report-subtitle").textContent = `${(DATA.report_type || "analysis").toUpperCase()} • Generated ${DATA.generated_at || ""}`;
+      document.getElementById("md-content").textContent = REPORT_MD || "No companion Markdown provided.";
+
+      const fp = DATA.build_fingerprint || {};
+      const auth = DATA.authenticity || {};
+      const [obs, inf, unk] = [auth.observed_pct, auth.inferred_pct, auth.unknown_pct].map(v => Math.max(0, Math.min(100, Number(v) || 0)));
+
+      document.getElementById("authenticity-strip").innerHTML = `
+        <div><div class="meta-label">Target &amp; Version</div><div class="meta-val">${escapeHTML(fp.target || "N/A")} (${escapeHTML(fp.version || "n/a")})</div></div>
+        <div><div class="meta-label">Artifact SHA-256</div><div class="meta-val">${escapeHTML(fp.sha256 || "Not applicable / URL")}</div></div>
+        <div>
+          <div class="meta-label">Authenticity Coverage (${obs}% Obs / ${inf}% Inf / ${unk}% Unk)</div>
+          <div class="coverage-bar">
+            <div class="seg-obs" style="width:${obs}%"></div>
+            <div class="seg-inf" style="width:${inf}%"></div>
+            <div class="seg-unk" style="width:${unk}%"></div>
+          </div>
+        </div>
+        <div><div class="meta-label">Tools Audit</div><div class="meta-val">${(auth.tools_used || []).map(t => `<span class="pill pill-green">${escapeHTML(t)}</span>`).join("")}${(auth.tools_unavailable || []).map(t => `<span class="pill pill-red">no ${escapeHTML(t)}</span>`).join("")}</div></div>
+      `;
+
+      // Coverage Chart
+      if (window.Chart) {
+        new Chart(document.getElementById("coverageChart"), {
+          type: "doughnut",
+          data: {
+            labels: ["Observed", "Inferred", "Unknown / Blocked"],
+            datasets: [{ data: [obs, inf, unk], backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"] }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        const matrix = DATA.feature_matrix || [];
+        new Chart(document.getElementById("impactChart"), {
+          type: "bar",
+          data: {
+            labels: matrix.map(m => m.feature),
+            datasets: [
+              { label: "Market Impact", data: matrix.map(m => m.impact_score || 0), backgroundColor: "#38bdf8" },
+              { label: "User Friction", data: matrix.map(m => m.friction_score || 0), backgroundColor: "#f59e0b" }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+      }
+
+      // Mermaid Diagrams
+      const diag = DATA.diagrams || {};
+      document.getElementById("journey-diagram").textContent = diag.journey_mermaid || "flowchart LR\n  A[\"No journey diagram provided\"]";
+      document.getElementById("arch-diagram").textContent = diag.architecture_mermaid || "flowchart TD\n  A[\"No architecture diagram provided\"]";
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "dark" });
+        mermaid.run().then(() => {
+          document.querySelectorAll(".mermaid .node, .mermaid .edgeLabel").forEach(node => {
+            const match = node.textContent.match(/\[(EV-[\w.-]+)\]/);
+            if (match && evidenceMap[match[1]]) {
+              node.dataset.evidence = match[1];
+              node.setAttribute("tabindex", "0");
+              node.setAttribute("role", "button");
+              node.onkeydown = event => {
+                if (event.key === "Enter" || event.key === " ") openEvidence(match[1]);
+              };
+            }
+          });
+        }).catch(() => {
+          document.getElementById("journey-diagram").textContent = diag.journey_mermaid || "Unavailable";
+          document.getElementById("arch-diagram").textContent = diag.architecture_mermaid || "Unavailable";
+        });
+      }
+
+      // Feature & Logic Matrix
+      const renderMatrix = (q = "") => {
+        const rows = (DATA.feature_matrix || []).filter(r =>
+          (r.feature + " " + (r.impact_class || "")).toLowerCase().includes(q.toLowerCase())
+        );
+        document.getElementById("matrix-body").innerHTML = rows.map(r => {
+          const ic = r.impact_class || "Table Stakes";
+          const cls = ic.includes("Growth") ? "pill-green" : ic.includes("Friction") ? "pill-red" : "pill-accent";
+          const st = Object.entries(r.statuses || {}).map(([k, v]) => `<div><strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}</div>`).join("");
+          return `<tr>
+            <td><strong>${escapeHTML(r.feature)}</strong><div class="meta-label">${escapeHTML(r.category || "")}</div></td>
+            <td><span class="pill ${cls}">${escapeHTML(ic)}</span></td>
+            <td>${escapeHTML(r.adoption_rate || "-")}</td>
+            <td>${escapeHTML(r.review_signal || "-")}</td>
+            <td>${st || "-"}</td>
+            <td>${evChips(r.evidence_ids)}</td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="6">No matrix rows recorded.</td></tr>`;
+      };
+      renderMatrix();
+      document.getElementById("matrix-filter").addEventListener("input", e => renderMatrix(e.target.value));
+
+      // Store Cards & Revenue Chart
+      const apps = DATA.apps || [];
+      document.getElementById("store-cards").innerHTML = apps.map(a => {
+        const sm = a.store_metrics || {};
+        const cited = a.financial_model?.layer_a_cited;
+        const modeled = a.financial_model?.layer_b_modeled;
+        return `<div class="card">
+          <h3>${escapeHTML(a.name || a.package_or_url)}</h3>
+          <div class="meta-label">${escapeHTML(a.platform || "")} • ${escapeHTML(a.package_or_url || "")}</div>
+          <p><strong>Installs:</strong> ${escapeHTML(sm.installs_label || "N/A")} | <strong>Rating:</strong> ${escapeHTML(sm.rating || "N/A")}★ (${escapeHTML(sm.rating_count ?? "N/A")})</p>
+          <p><strong>IAP:</strong> ${escapeHTML(sm.iap_range || "N/A")} | <strong>Updated:</strong> ${escapeHTML(sm.last_updated || "N/A")}</p>
+          <p><strong>Layer A · cited monthly revenue</strong><br>${cited?.source_ref ? escapeHTML(cited.monthly_gross_usd) + " USD · " + escapeHTML(cited.source_ref) : "Unavailable"}</p>
+          ${modeled?.status === "modeled_estimate" ? `<details><summary>Layer B · assumptions</summary><p>${escapeHTML(modeled.formula)}</p><pre class="md-box">${escapeHTML(JSON.stringify(modeled.assumptions, null, 2))}</pre></details>` : ""}
+          ${storeLink(sm.store_url) ? `<a href="${escapeHTML(storeLink(sm.store_url))}" target="_blank" style="color:var(--accent);">Open Store Listing ↗</a>` : ""}
+        </div>`;
+      }).join("");
+
+      if (window.Chart && apps.length) {
+        new Chart(document.getElementById("revenueChart"), {
+          type: "bar",
+          data: {
+            labels: apps.map(a => a.name || a.id),
+            datasets: [
+              { label: "Conservative ($/mo)", data: apps.map(a => a.financial_model?.layer_b_modeled?.monthly_gross_conservative_usd ?? null), backgroundColor: "#64748b" },
+              { label: "Base ($/mo)", data: apps.map(a => a.financial_model?.layer_b_modeled?.monthly_gross_base_usd ?? null), backgroundColor: "#38bdf8" },
+              { label: "Optimistic ($/mo)", data: apps.map(a => a.financial_model?.layer_b_modeled?.monthly_gross_optimistic_usd ?? null), backgroundColor: "#22c55e" }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+
+      document.getElementById("pain-points-list").innerHTML = apps.flatMap(a =>
+        (a.review_pain_points || []).map(p => `<div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <strong>${escapeHTML(a.name || a.id)}: ${escapeHTML(p.theme)}</strong> <span class="pill pill-red">${escapeHTML(p.share_pct)}%</span> ${evChips([p.evidence_id].filter(Boolean))}
+          <div class="meta-label">${escapeHTML((p.quotes || [])[0] || "")}</div>
+        </div>`)
+      ).join("") || "<p>No store review pain points captured.</p>";
+
+      // Blueprint & Calculator
+      const bp = DATA.blueprint || {};
+      const sc = bp.opportunity_scorecard || {};
+      if (window.Chart) {
+        new Chart(document.getElementById("scorecardChart"), {
+          type: "radar",
+          data: {
+            labels: ["Demand Strength", "Competition Difficulty", "User Dissatisfaction", "Monetization Clarity"],
+            datasets: [{ label: "Score (0-100)", data: [sc.demand_strength || 0, sc.competition_difficulty || 0, sc.user_dissatisfaction || 0, sc.monetization_clarity || 0], backgroundColor: "rgba(56,189,248,0.25)", borderColor: "#38bdf8" }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } }
+        });
+
+        const proj = bp.economics?.projections_12m || [];
+        new Chart(document.getElementById("projectionChart"), {
+          type: "line",
+          data: {
+            labels: proj.map(p => `M${p.month}`),
+            datasets: [
+              { label: "Conservative", data: proj.map(p => p.conservative_usd), borderColor: "#94a3b8" },
+              { label: "Base", data: proj.map(p => p.base_usd), borderColor: "#38bdf8" },
+              { label: "Optimistic", data: proj.map(p => p.optimistic_usd), borderColor: "#22c55e" }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+
+      document.getElementById("mvp-list").innerHTML = (bp.mvp_items || []).map(m => `
+        <div style="margin-bottom:10px;">
+          <span class="pill pill-accent">${escapeHTML(m.priority)}</span> <strong>${escapeHTML(m.title)}</strong> ${evChips(m.evidence_ids)}
+          <div class="meta-label">${escapeHTML(m.rationale || "")}</div>
+        </div>
+      `).join("") || "<p>No blueprint MVP items provided.</p>";
+
+      const econ = bp.economics || {};
+      const slPrice = document.getElementById("sl-price");
+      const slVar = document.getElementById("sl-var");
+      const slFixed = document.getElementById("sl-fixed");
+      const slCac = document.getElementById("sl-cac");
+      if (econ.price_per_user_usd) slPrice.value = econ.price_per_user_usd;
+      if (econ.variable_cost_per_user_usd != null) slVar.value = econ.variable_cost_per_user_usd;
+      if (econ.monthly_fixed_cost_usd) slFixed.value = econ.monthly_fixed_cost_usd;
+      if (econ.estimated_cac_usd) slCac.value = econ.estimated_cac_usd;
+
+      const recalc = () => {
+        const p = parseFloat(slPrice.value), v = parseFloat(slVar.value), f = parseFloat(slFixed.value), c = parseFloat(slCac.value);
+        document.getElementById("lbl-price").textContent = `$${p}`;
+        document.getElementById("lbl-var").textContent = `$${escapeHTML(v)}`;
+        document.getElementById("lbl-fixed").textContent = `$${f}`;
+        document.getElementById("lbl-cac").textContent = `$${c}`;
+        const cm = p - v;
+        document.getElementById("kpi-cm").textContent = `$${cm.toFixed(2)}`;
+        document.getElementById("kpi-be").textContent = cm > 0 ? Math.ceil(f / cm) : "N/A";
+        document.getElementById("kpi-pb").textContent = cm > 0 ? `${(c / cm).toFixed(1)} mo` : "N/A";
+      };
+      [slPrice, slVar, slFixed, slCac].forEach(el => el.addEventListener("input", recalc));
+      recalc();
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

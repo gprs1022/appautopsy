@@ -5,7 +5,7 @@
 <h1 align="center">AppAutopsy</h1>
 
 <p align="center">
-  <strong>Evidence-First Application Intelligence & Reverse-Engineering Plugin for Antigravity</strong><br>
+  <strong>Evidence-First Application Intelligence & Reverse-Engineering Skills for IDE Agents</strong><br>
   <em>Deconstruct workflows, extract business logic, compare competitors, and generate new product blueprints for Android, iOS, and Web applications.</em>
 </p>
 
@@ -21,7 +21,7 @@
 
 ## ⚡ Overview
 
-**AppAutopsy** is an agentic intelligence plugin built specifically for **Google Antigravity**. It orchestrates evidence-backed inspection of mobile and web applications to help developers, product managers, and security researchers:
+**AppAutopsy** is a model-independent collection of application intelligence skills. It runs inside IDE coding agents with workspace and terminal access, using whichever model the IDE provides. Browser chat and chat-only usage are outside the scope. IDE browser automation for inspecting web apps is still supported. It orchestrates evidence-backed inspection of mobile and web applications to help developers, product managers, and security researchers:
 
 - 🔍 **Discover & Enumerate**: Detect installed third-party apps on connected Android devices/emulators with version and APK path resolution.
 - 🧩 **Deconstruct Workflows**: Extract onboarding paths, authentication states, transaction flows, and hidden edge cases.
@@ -31,56 +31,175 @@
 
 ---
 
-## 🚀 1-Step Instant Installation
+## Installation: Windows, macOS, and Linux
 
-Run the single command below for your operating system:
+Run `python doctor appautopsy` from the checkout to inspect local prerequisites. Supply
+`--mcp-config <path>` for a host using JSON MCP registration. Confirm provider
+reachability inside the active IDE. Interactive installations offer upstream REA setup
+after the pre-flight check. Offline and noninteractive installs copy local skills.
 
-### 🪟 Windows (PowerShell)
+Hosts that expose installed skills as commands can use `/ax-d` for discovery,
+`/ax <package> [package ...]` for independent per-app reports, `/ax-c` for a
+selected comparison and `/ax-b` for a product blueprint. Supply the report paths
+when selecting builds. Each batch has its own index and one directory per target.
+
+The three reporting skills include offline chart and diagram assets. Generate
+standalone marketplace ZIPs with `python scripts/package-skills.py` after editing
+the canonical implementation under `skills/appautopsy/`.
+
+### 0. Quick Interactive Install (One Common Command for All OSes)
+
+Works identically on **Windows, macOS, and Linux** (requires Git and Python 3.8+):
+
+```bash
+git clone https://github.com/gprs1022/appautopsy.git
+cd appautopsy
+python install appautopsy
+```
+
+*(On macOS/Linux, use `python3 install appautopsy` if `python` is not aliased to Python 3. `python install.py` also works.)*
+
+This launches an interactive terminal wizard where you can pick your IDE's skills directory (Workspace `.agents/skills`, Antigravity, Claude Code, Cursor, or a custom path). You can also pass flags directly for non-interactive/automated setups:
+
+```bash
+python install appautopsy --target "/path/to/skills" --dry-run
+python install appautopsy --target "/path/to/skills" --force
+```
+
+### 1. Prerequisites and destination
+
+- An IDE coding agent with workspace read/write and terminal access.
+- Git and Python **3.8 or newer** for installation. No Python packages are required.
+- Find the **skills directory supported by your IDE agent** in its settings/documentation. Use a project directory for one workspace or its user-level skills directory for all projects. Model names do not determine installation paths.
+
+The examples below use `YOUR_PROJECT/.agents/skills`. Use that layout only if your IDE recognizes it; otherwise replace it with your IDE's documented directory. In interactive mode (`python install appautopsy`), you can choose from common IDE presets or enter a custom path; in non-interactive/scripted mode (`install.ps1`, `install.sh`, `setup.bat`, or CI), `--target` / `-Target` is required so installation never silently chooses a different workspace. The installer puts all four skill folders directly inside the destination.
+
+### 2. Windows — PowerShell
+
+Install Git and Python if missing, then reopen your IDE terminal. Verify:
+
 ```powershell
-irm https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.ps1 | iex
+git --version
+py -3 --version
 ```
 
-### 🍎 macOS & 🐧 Linux (Bash)
+If the Python launcher is unavailable, check `python --version` instead. The installer tries `py -3`, `python`, then `python3`.
+
+```powershell
+git clone https://github.com/gprs1022/appautopsy.git
+cd appautopsy
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target "C:\YOUR_PROJECT\.agents\skills" -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target "C:\YOUR_PROJECT\.agents\skills"
+```
+
+The execution-policy option applies only to this PowerShell process; it does not change your saved system policy. If your organization blocks script execution, use the Python entrypoint directly:
+
+```powershell
+py -3 scripts/install-skills.py --target "C:\YOUR_PROJECT\.agents\skills"
+```
+
+From Command Prompt, the equivalent wrapper is:
+
+```bat
+setup.bat -Target "C:\YOUR_PROJECT\.agents\skills" -DryRun
+setup.bat -Target "C:\YOUR_PROJECT\.agents\skills"
+```
+
+### 3. macOS — Terminal or IDE terminal
+
+Install Git and Python 3.8+ if missing, then verify and install:
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gprs1022/appautopsy/main/install.sh | bash
+git --version
+python3 --version
+git clone https://github.com/gprs1022/appautopsy.git
+cd appautopsy
+bash install.sh --target "$HOME/YOUR_PROJECT/.agents/skills" --dry-run
+bash install.sh --target "$HOME/YOUR_PROJECT/.agents/skills"
 ```
 
-*That's it!* The installer clones AppAutopsy directly into your Antigravity global plugins directory (`~/.gemini/config/plugins/appautopsy`), configures permissions, and immediately activates all slash commands (`/appautopsy`, `/appautopsy-discover`, `/appautopsy-compare`, `/appautopsy-blueprint`) inside Antigravity without needing a restart.
+### 4. Linux — Terminal or IDE terminal
 
----
+Install Git, Bash, and Python 3.8+ using your distribution's package manager if missing. Then:
 
-## 💻 Alternative Manual Installation
-
-### Global Antigravity Plugin (Manual Clone)
 ```bash
-# Windows (PowerShell)
-git clone https://github.com/gprs1022/appautopsy.git "$HOME\.gemini\config\plugins\appautopsy"
-
-# macOS / Linux (Bash)
-git clone https://github.com/gprs1022/appautopsy.git ~/.gemini/config/plugins/appautopsy
+git --version
+python3 --version
+git clone https://github.com/gprs1022/appautopsy.git
+cd appautopsy
+bash install.sh --target "$HOME/YOUR_PROJECT/.agents/skills" --dry-run
+bash install.sh --target "$HOME/YOUR_PROJECT/.agents/skills"
 ```
 
-### Project-Scoped Plugin (Single Workspace Only)
-To install AppAutopsy only in your current repository:
+For a WSL-based IDE agent, run the Linux commands inside WSL and select a directory visible to that agent. Install workflow dependencies in the same environment in which the agent runs commands.
+
+### 4a. Check System & Toolchain Readiness (`doctor`)
+
+Run the diagnostic command on **Windows, macOS, or Linux** to verify Python, Git, Node/npx, JDK, JADX, ADB, connected Android devices, and REA readiness:
+
 ```bash
-git clone https://github.com/gprs1022/appautopsy.git .agents/skills/appautopsy
+python doctor appautopsy
 ```
 
-### Standalone Skills (Agensi.io)
-Each AppAutopsy skill (`appautopsy`, `appautopsy-discover`, `appautopsy-compare`, `appautopsy-blueprint`) is self-contained with its own `SKILL.md`, scripts, references, and templates, and can also be installed individually via [Agensi.io](https://www.agensi.io/).
+*(Pass `--json` for machine-readable output or `--mcp-config "/path/to/mcp_config.json"` to verify REA MCP registration.)*
+
+### 5. Verify inside the IDE
+
+The chosen destination should contain:
+
+```text
+skills/
+  appautopsy/SKILL.md
+  appautopsy-discover/SKILL.md
+  appautopsy-compare/SKILL.md
+  appautopsy-blueprint/SKILL.md
+```
+
+Each folder also includes its bundled resources. Reload the IDE agent session if necessary, then ask:
+
+```text
+List the installed AppAutopsy skills and read appautopsy/SKILL.md.
+Confirm you can access its bundled references, templates, and scripts.
+```
+
+If the IDE does not auto-discover skills, instruct its agent to read the installed SKILL.md by its full path. This still requires an IDE agent with workspace and terminal access. Installing files does not register slash commands or grant tool permissions automatically.
+
+### Workflow dependencies
+
+| Workflow | Additional requirements |
+|---|---|
+| Android discovery | Android Platform Tools (`adb`) on the agent terminal PATH; connected device/emulator with USB debugging authorized |
+| Android code inspection | An available APK analyzer; REA is optional and its dependencies are configured separately |
+| Web runtime inspection | Browser automation available to the IDE agent |
+| iOS inspection | Authorized IPA/source/build artifacts and compatible inspection tools; simulator workflows require a supported Apple development environment |
+| Comparison / blueprint | Existing application evidence or reports; no connected device required |
+
+Check `adb devices -l` before Android discovery. If several devices are listed, select one via `ANDROID_SERIAL` or `adb -s SERIAL`. Skills do not install or bypass permissions for these tools.
+
+### Updates and troubleshooting
+
+After updating your source clone with `git pull --ff-only`, rerun `python install appautopsy` (it will ask before overwriting in interactive mode) or pass `--force` / `-Force` (`python install appautopsy --target "..." --force`, PowerShell `-Force`, or Bash `--force`). Existing destinations are protected by default. Force overwrites bundled files and preserves unrelated files; save any custom edits first.
+
+- **Already exists:** use Force only when intending to update that installation.
+- **Python not found:** install Python 3.8+, reopen the terminal, and verify its version.
+- **Permission denied:** choose a writable project/user skills directory supported by the IDE.
+- **Skills not listed:** check the destination and IDE discovery settings, then reload the agent session.
+- **Without the installer:** copy the four complete folders inside `skills/` into the chosen destination. Keep references, scripts, and templates together; do not copy the entire repository as a single skill.
+
+`skills/` is the canonical source. `.agents/skills/` in this repository is a maintained project copy. `plugin.json` remains for existing integrations; the installer does not configure vendor plugins or alter IDE settings.
 
 ---
 
 ## 🎮 Slash Commands Guide
 
-AppAutopsy exposes 4 dedicated slash commands in the Antigravity chat:
+AppAutopsy provides four workflows. Use these aliases if your host supports them, or request the workflow in ordinary language:
 
-| Slash Command | Purpose | When to Use |
-|---|---|---|
-| `/appautopsy` | **Full End-to-End Analysis** | Use when you want a complete, evidence-led inspection of a single app, producing an exhaustive analysis report. |
-| `/appautopsy-discover` | **Device Package Discovery** | Use to enumerate installed 3rd-party Android apps on your connected device or emulator with versions and accessible APK paths. |
-| `/appautopsy-compare` | **Multi-App Comparison** | Use when you have 2 or more target apps and want a normalized feature matrix, UX teardown, and competitive delta. |
-| `/appautopsy-blueprint` | **New Product Blueprint** | Use to generate an MVP architecture, feature roadmap, pricing hypothesis, and 12-month unit economics model. |
+| Slash Command | Short Alias | Purpose | When to Use |
+|---|---|---|---|
+| `/appautopsy` | `/ax` | **Full End-to-End Analysis** | Complete, evidence-led inspection of a single app with Store proof, 2-layer financials, and localhost dashboard. |
+| `/appautopsy-discover` | `/ax-d` | **Device Package Discovery** | Enumerate installed 3rd-party Android apps on your connected device or emulator with versions and accessible APK paths. |
+| `/appautopsy-compare` | `/ax-c` | **Multi-App Comparison** | Normalized feature & business-logic impact matrix, `1★–2★` review pain points, and 2-layer revenue comparison. |
+| `/appautopsy-blueprint` | `/ax-b` | **New Product Blueprint** | Opportunity scorecard, grounded MVP roadmap, pricing hypothesis, and interactive 12-month unit economics model. |
 
 ---
 
@@ -91,11 +210,11 @@ AppAutopsy exposes 4 dedicated slash commands in the Antigravity chat:
 1. Connect your Android device via USB (or start an Android Virtual Device via Android Studio / Device Hub).
 2. Enable **Developer Options** and turn on **USB Debugging**.
 3. Accept the RSA fingerprint prompt on your device screen.
-4. In Antigravity, type:
+4. In a host with slash-command support, type (otherwise ask to list installed Android apps):
    ```text
    /appautopsy-discover
    ```
-   *AppAutopsy automatically runs the native discovery script (`android-discover.ps1` on Windows or `android-discover.sh` on Linux/macOS) and prints an interactive inventory table:*
+   *AppAutopsy automatically runs the native discovery script (`android-discover.ps1` on Windows or `android-discover.sh` on Linux/macOS) and prints a text inventory table:*
 
    | PACKAGE | VERSION | APK_PATHS |
    |---|---|---|
@@ -148,6 +267,16 @@ AppAutopsy synthesizes all observed market evidence and constructs:
   - Break-Even customer formula:
     $$\text{Paying Customers Needed} = \frac{\text{Monthly Fixed Costs}}{\text{Price per User} - \text{Variable Cost per User}}$$
 
+### 5. Localhost Visual Dashboard & Dual Output (`report.md` + `index.html`)
+
+Every completed analysis, comparison, or blueprint can emit `report.md` alongside `evidence-ledger.json` and an interactive `index.html` served locally:
+
+```bash
+python scripts/render-report.py --ledger path/to/evidence-ledger.json --md path/to/report.md --out path/to/output-dir
+```
+
+The dashboard includes Mermaid.js journey/state/architecture graphs, Chart.js coverage/impact/revenue charts, a clickable `[EV-xx]` Evidence Drawer, live Break-Even/CAC sliders, and Print/PDF export.
+
 ---
 
 ## 🔌 Optional REA (Reverse Engineer Anything) MCP Integration
@@ -169,20 +298,42 @@ Once configured, AppAutopsy automatically utilizes REA's advertised tools (`insp
   - `status`: `observed` | `inferred` | `unknown`
   - `confidence`: `high` | `medium` | `low`
   - `source_ref`: tool evidence ID, file path, or digest.
-- **Data Redaction**: Sensitive personal records and secret tokens are redacted automatically before inclusion in reports.
+- **Data Redaction**: The skill instructs the agent to redact sensitive personal records and secret tokens before inclusion in reports.
 
 ---
 
-## 📂 Plugin Structure
+## 📂 Repository Structure
 
 ```text
 appautopsy/
+├── install                   # Universal cross-platform entrypoint (python install appautopsy)
+├── doctor                    # Toolchain & REA readiness checker (python doctor appautopsy)
+├── install.py                # Python alias entrypoint (python install.py)
+├── install.ps1               # Windows PowerShell wrapper
+├── install.sh                # macOS/Linux Bash wrapper
+├── setup.bat                 # Windows Command Prompt wrapper
 ├── plugin.json               # Antigravity plugin manifest
 ├── README.md                 # User documentation & execution guide
 ├── LICENSE                   # Open-source MIT license
 ├── assets/
-│   └── logo.svg              # Plugin visual branding
+│   ├── logo.png              # Plugin visual branding (PNG)
+│   └── logo.svg              # Plugin visual branding (SVG)
+├── references/
+│   └── evidence-ledger-schema.md # Machine-readable proof ledger schema
+├── templates/
+│   ├── app-analysis-report.md
+│   ├── comparison-report.md
+│   ├── new-app-blueprint.md
+│   └── web/
+│       └── report-dashboard.html # Interactive localhost dashboard template
 ├── scripts/
+│   ├── install-skills.py     # Portable interactive & CLI installer
+│   ├── doctor.py             # Environment & REA diagnostics
+│   ├── store-intel.py        # Play Store & App Store public metadata/review fetcher
+│   ├── market-model.py       # Pain-point miner, impact scorer & 2-layer financial model
+│   ├── render-report.py      # Localhost HTML dashboard renderer & HTTP server
+│   ├── package-skills.py     # Standalone Agensi.io zip packager
+│   ├── test_*.py             # Offline unit test suite
 │   ├── android-discover.sh   # Linux/macOS POSIX ADB discovery script
 │   └── android-discover.ps1  # Windows native PowerShell ADB discovery script
 ├── skills/

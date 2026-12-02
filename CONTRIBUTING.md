@@ -20,3 +20,11 @@ Thanks for helping improve Android App Intelligence.
 ## Scope
 
 This project orchestrates authorized analysis; it is not a decompiler, device-management tool, mobile app store, or security certification product.
+
+## Portable skill maintenance
+
+- Edit `skills/` as the canonical source. Keep each skill self-contained and resolve resource paths relative to its SKILL.md.
+- Keep instructions independent of model names, vendor APIs, and command aliases. Describe required capabilities and unavailable-tool fallbacks.
+- Refresh the repository's `.agents/skills` copies with `python scripts/install-skills.py --target .agents/skills --force`.
+- Validate installation in a temporary target; check that existing folders are protected and forced updates preserve unrelated files.
+- Distribution archives are generated snapshots; rebuild them from canonical skill folders when preparing a release.

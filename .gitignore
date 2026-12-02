@@ -8,5 +8,8 @@
 *.har
 *.saz
 *.pcap
-reports/private/
+reports/
 artifacts/
+dist/
+__pycache__/
+*.pyc

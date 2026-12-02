@@ -5,7 +5,10 @@
 - Target users:
 - Proposed value proposition:
 
-## 2. Evidence-derived opportunities
+## 2. Evidence-derived opportunities & market potential
+- **Opportunity Scorecard** (`Demand Strength`, `Competition Difficulty`, `User Dissatisfaction`, `Monetization Clarity`):
+- **TAM / SAM / SOM & 12-Month Capture Potential** (with cited sources):
+- **Verified Competitor Pain Points (`1★–2★` reviews)** & **High-Impact Business Rules**:
 
 ## 3. MVP scope
 ### Must have

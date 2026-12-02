@@ -1,15 +1,18 @@
 # Application Analysis Report
 
-## 1. Scope and identity
+## 1. Scope, identity & authenticity
 - App name:
 - Platform:
 - Package / bundle ID / URL:
 - Version / build:
+- Artifact SHA-256:
 - Assessment date:
 - Authorization and scope:
 - Tools and versions actually used:
+- Coverage (`observed% / inferred% / unknown%`):
+- Store listing URL & metrics (installs, rating, IAP range):
 
-## 2. Executive summary
+## 2. Executive summary & 2-layer financial context
 
 ## 3. Product overview
 - Purpose:
