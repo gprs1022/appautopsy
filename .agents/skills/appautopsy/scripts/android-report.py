@@ -4,6 +4,8 @@ import datetime
 import json
 import re
 import runpy
+import shutil
+import subprocess
 from pathlib import Path
 
 
@@ -20,7 +22,34 @@ def _extract_arpu_from_iap(iap_range):
     return round(min(nums[0] * 1.5, nums[-1]), 2) if len(nums) > 1 else nums[0]
 
 
-def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None):
+def _export_decompiled(artifacts_dir, output, method_excerpts):
+    """Save app-wise decompiled sources (via jadx if available + REA method files) into output/decompiled/."""
+    dec_dir = output / 'decompiled'
+    src_dir = dec_dir / 'sources'
+    src_dir.mkdir(parents=True, exist_ok=True)
+    exported_files = []
+    jadx_bin = shutil.which('jadx')
+    base_apk = artifacts_dir / 'base.apk'
+    jadx_used = False
+    if jadx_bin and base_apk.is_file():
+        try:
+            proc = subprocess.run([jadx_bin, '-d', str(dec_dir), str(base_apk)], capture_output=True, text=True, timeout=180)
+            jadx_used = proc.returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            jadx_used = False
+    for item in method_excerpts:
+        rel_class = item['class_name'].replace('.', '/') + '.java'
+        target_file = src_dir / rel_class
+        target_file.parent.mkdir(parents=True, exist_ok=True)
+        if not target_file.exists():
+            target_file.write_text(f"// {item['symbol']}\n{item['snippet']}\n", encoding='utf-8')
+        exported_files.append(str(target_file.relative_to(output)).replace('\\', '/'))
+    index = {'jadx_full_export': jadx_used, 'files': sorted(set(exported_files))}
+    (dec_dir / 'index.json').write_text(json.dumps(index, indent=2), encoding='utf-8')
+    return dec_dir, index
+
+
+def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None, export_decompiled=True):
     path, envelope = read(artifacts_dir / 'rea-package.json')
     data = envelope.get('summary', envelope)['normalized_result']
     info = data.get('summary', data)
@@ -51,6 +80,7 @@ def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None
         '\n'.join(f"{a['file']}  {a['sha256']}" for a in artifacts), 'Split artifacts were fingerprinted. REA inspected the base APK.')
     if info.get('permissions') is not None:
         add('Declared permissions', ref + '#/permissions', '\n'.join(info['permissions']), 'Declarations do not establish runtime use.')
+    method_excerpts = []
     for method_path in method_paths:
         _, method = read(method_path)
         norm = method['normalized_result']
@@ -62,9 +92,15 @@ def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None
             excerpt = {'symbol': symbol, 'snippet': norm['source']['text'][:2400],
                        'base_sha256': base['sha256'], 'rea_evidence_id': method.get('evidence_id')}
             (sources / excerpt_file).write_text(json.dumps(excerpt, indent=2), encoding='utf-8')
+            method_excerpts.append({'class_name': norm['class_name'], 'symbol': symbol, 'snippet': norm['source']['text']})
             add(symbol, f'sources/{excerpt_file}#/snippet', excerpt['snippet'],
                 'Excerpt from the selected static method. Runtime invocation was not captured.')
     add('Gameplay, paywalls and ad display', ref, '', 'This inspection covered package declarations and selected static methods. No runtime capture supplied.', 'unknown')
+
+    if export_decompiled:
+        dec_dir, dec_index = _export_decompiled(artifacts_dir, output, method_excerpts)
+        add('App-wise decompiled workspace', 'decompiled/index.json', json.dumps(dec_index, indent=2),
+            'Full APK export runs when jadx is on PATH; otherwise REA-inspected classes are saved under decompiled/sources/.')
 
     app_entry = {
         'id': package,
@@ -163,5 +199,7 @@ if __name__ == '__main__':
     parser.add_argument('--method', type=Path, action='append', default=[])
     parser.add_argument('--no-store', action='store_true', help='Skip live Play Store lookup')
     parser.add_argument('--store-json', type=Path, help='Optional pre-fetched store-intel JSON')
+    parser.add_argument('--no-decompiled', action='store_true', help='Skip saving app-wise decompiled/ folder')
     args = parser.parse_args()
-    print(build(args.artifacts, args.out, args.method, fetch_store=not args.no_store, store_json=args.store_json))
+    print(build(args.artifacts, args.out, args.method, fetch_store=not args.no_store,
+                store_json=args.store_json, export_decompiled=not args.no_decompiled))
