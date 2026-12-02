@@ -57,6 +57,7 @@ Read `references/evidence-model.md` when recording findings and `references/plat
 REA is an optional external reverse-engineering MCP/CLI analysis provider (maintained at `https://github.com/morluto/rea`).
 - If REA is installed and registered as an MCP server, use only tools advertised by the installed server; the following names are examples to verify:
   - For Android APK code analysis, use `inspect_android_package` first, followed by focused class/method/reference tools.
+  - **Engine-Aware Code Routing**: `jadx` / `inspect_android_package` decompiles Java/Kotlin Android wrappers, Ad/Billing SDKs, and manifests. For **Unity (IL2CPP)** games (`libil2cpp.so` + `global-metadata.dat`), use REA's IL2CPP/native tools (`inspect_il2cpp_metadata`, `open_binary`) for core game logic; for **Flutter** (`libflutter.so`/`libapp.so`), use `identify_flutter_build` / `inspect_dart_aot`; for **React Native / Cocos JS**, use `analyze_javascript_application`.
   - For Apple bundle resources and IPA inventory, use supported artifact/bundle-resource routes.
   - For Web, use browser target discovery and requested capture workflows.
 - Preserve Evidence IDs, digests, source paths, coverage, diagnostics, and limitations.
@@ -84,6 +85,7 @@ For every claim, record: claim, evidence source, evidence reference/digest, conf
 - Multi-app comparison: `templates/comparison-report.md`
 - New product recommendation: `templates/new-app-blueprint.md`
 - Dual output (Markdown + Localhost Dashboard): Emit `report.md` and `evidence-ledger.json` (matching `references/evidence-ledger-schema.md`), then render `index.html` and launch the interactive localhost dashboard (`python scripts/render-report.py --strict --ledger <ledger.json> --md <report.md> --out <report-dir>`).
+- App-wise decompiled workspace: Save inspected/decompiled sources under `<report-dir>/decompiled/` (`sources/`, `index.json`, and full `jadx` output when `jadx` CLI is on PATH) and keep `decompiled/` in `.gitignore` so third-party app code is never pushed to Git.
 ## Batch analysis with /ax
 
 Treat supplied package names as the selected targets. Begin the complete report without requiring a research question. Use `python scripts/batch.py begin --out <reports-directory> <packages...>` to allocate an immutable run and one folder per distinct package. Work through the targets independently. In each target folder save the ledger and Markdown, then render its dashboard. Record an inaccessible target and the actual reason in its unavailable.txt. Refresh the run index with `python scripts/batch.py publish <run>` after each target. On retry reuse the run for incomplete targets. Start a new run for a changed build.

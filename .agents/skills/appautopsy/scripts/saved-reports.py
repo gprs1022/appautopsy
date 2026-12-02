@@ -46,6 +46,8 @@ def compose(paths):
     if result['apps']:
         sections = [
             ('Identity & Build', 'Version / Target SDK', lambda a: f"{(a.get('section_summary') or {}).get('version', 'n/a')} (SDK {(a.get('section_summary') or {}).get('target_sdk', 'n/a')})"),
+            ('Architecture', 'Runtime Engine', lambda a: (a.get('section_summary') or {}).get('engine') or 'N/A'),
+            ('Architecture', 'Detected SDKs', lambda a: (a.get('section_summary') or {}).get('sdks') or 'N/A'),
             ('Store Traction', 'Play Store Installs', lambda a: (a.get('store_metrics') or {}).get('installs_label') or 'N/A'),
             ('Store Traction', 'Rating & Reviews', lambda a: f"{(a.get('store_metrics') or {}).get('rating')}★ ({(a.get('store_metrics') or {}).get('rating_count', 0)})" if (a.get('store_metrics') or {}).get('rating') else 'N/A'),
             ('Store Traction', 'IAP Pricing Range', lambda a: (a.get('store_metrics') or {}).get('iap_range') or 'Free / None observed'),

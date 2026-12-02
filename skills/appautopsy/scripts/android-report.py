@@ -6,6 +6,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 
@@ -20,6 +21,43 @@ def _extract_arpu_from_iap(iap_range):
     if not nums:
         return None
     return round(min(nums[0] * 1.5, nums[-1]), 2) if len(nums) > 1 else nums[0]
+
+
+def _detect_runtime_and_sdks(artifacts_dir, info):
+    """Detect app engine (Unity/Flutter/RN/Cocos/Native) and common SDK indicators from APKs."""
+    entries = []
+    for apk in sorted(artifacts_dir.glob('*.apk')):
+        try:
+            with zipfile.ZipFile(apk) as zf:
+                entries.extend(zf.namelist())
+        except (OSError, zipfile.BadZipFile):
+            continue
+    joined = '\n'.join(entries).lower()
+    if 'libil2cpp.so' in joined or 'global-metadata.dat' in joined:
+        engine = 'Unity (IL2CPP)'
+    elif 'libflutter.so' in joined or 'libapp.so' in joined:
+        engine = 'Flutter (Dart AOT)'
+    elif 'assets/index.android.bundle' in joined:
+        engine = 'React Native'
+    elif 'libcocos' in joined:
+        engine = 'Cocos2d'
+    else:
+        engine = 'Native Android (Java/Kotlin)'
+
+    perms = ' '.join(info.get('permissions') or []).lower()
+    sdks = []
+    checks = [
+        ('Google Mobile Ads / AdMob', 'admob' in joined or 'google.android.gms.ads' in joined or 'ad_id' in perms),
+        ('AppLovin', 'applovin' in joined),
+        ('Unity Ads', 'unityads' in joined or 'unity3d.ads' in joined),
+        ('Firebase', 'firebase' in joined),
+        ('RevenueCat', 'revenuecat' in joined),
+        ('Google Play Billing', 'billingclient' in joined or 'com.android.vending.billing' in perms),
+    ]
+    for label, matched in checks:
+        if matched:
+            sdks.append(label)
+    return {'engine': engine, 'sdks': sdks}
 
 
 def _export_decompiled(artifacts_dir, output, method_excerpts):
@@ -97,6 +135,14 @@ def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None
                 'Excerpt from the selected static method. Runtime invocation was not captured.')
     add('Gameplay, paywalls and ad display', ref, '', 'This inspection covered package declarations and selected static methods. No runtime capture supplied.', 'unknown')
 
+    runtime_info = _detect_runtime_and_sdks(artifacts_dir, info)
+    add(
+        'Runtime engine & SDK indicators',
+        'sources/artifacts.json',
+        json.dumps(runtime_info, indent=2),
+        'Java/JADX decompilation covers Android & SDK wrappers; Unity/Flutter/Cocos core logic lives in native .so/IL2CPP or JS/Dart bundles (inspect via REA native/IL2CPP/Flutter/JS tools).',
+    )
+
     if export_decompiled:
         dec_dir, dec_index = _export_decompiled(artifacts_dir, output, method_excerpts)
         add('App-wise decompiled workspace', 'decompiled/index.json', json.dumps(dec_index, indent=2),
@@ -110,6 +156,8 @@ def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None
         'section_summary': {
             'version': info.get('version_name') or 'unknown',
             'target_sdk': str(info.get('target_sdk') or 'unknown'),
+            'engine': runtime_info['engine'],
+            'sdks': ', '.join(runtime_info['sdks']) if runtime_info['sdks'] else 'None detected in APK paths',
             'permissions_count': len(info.get('permissions') or []),
             'artifacts_count': len(artifacts),
             'sha256_short': base['sha256'][:12],
