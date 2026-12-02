@@ -68,6 +68,7 @@ def readiness(config=None):
     rows = {'Python 3.8+': sys.version.split()[0] if sys.version_info >= (3, 8) else 'unsupported'}
     for tool in ('git', 'node', 'npm', 'npx', 'java', 'javac', 'jadx', 'adb', 'rea'):
         rows[tool] = shutil.which(tool) or 'missing from PATH'
+    rows['jadx CLI'] = shutil.which('jadx') or 'missing from PATH (optional; for full decompiled/ export)'
     if shutil.which('adb'):
         try:
             check = subprocess.run(['adb', 'devices', '-l'], capture_output=True, text=True, timeout=8)
