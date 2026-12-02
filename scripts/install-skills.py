@@ -191,6 +191,29 @@ def main():
             f'its instructions with all supplied arguments. Resolve resources relative to {name}.\n',
             encoding='utf-8')
 
+    if interactive:
+        if shutil.which('jadx'):
+            print(_c(f'\n[OK] jadx CLI found: {shutil.which("jadx")}', '32'))
+        else:
+            try:
+                ans = input(_c('\njadx CLI not found on PATH (needed for full APK .java export). Install jadx now? [Y/n] ', '33')).strip().lower()
+                if ans in ('', 'y', 'yes'):
+                    jadx_cmd = None
+                    if os.name == 'nt' and shutil.which('winget'):
+                        jadx_cmd = [shutil.which('winget'), 'install', 'Skylot.jadx', '--accept-package-agreements', '--accept-source-agreements']
+                    elif platform.system() == 'Darwin' and shutil.which('brew'):
+                        jadx_cmd = [shutil.which('brew'), 'install', 'jadx']
+                    elif shutil.which('apt-get'):
+                        jadx_cmd = ['sudo', 'apt-get', 'install', '-y', 'jadx']
+                    if jadx_cmd:
+                        res = subprocess.run(jadx_cmd)
+                        print(_c('[OK] jadx installed. Reopen terminal if PATH was updated.', '32') if res.returncode == 0
+                              else _c('[INFO] jadx install did not complete; install manually: winget install Skylot.jadx / brew install jadx', '33'))
+                    else:
+                        print(_c('[INFO] Install jadx manually: winget install Skylot.jadx (Windows) or brew install jadx (macOS).', '33'))
+            except (OSError, EOFError, KeyboardInterrupt) as exc:
+                print(f'jadx setup skipped or interrupted: {exc}')
+
     if interactive and shutil.which('npx'):
         try:
             answer = input('Install/update REA and review upstream host configuration changes? [Y/n] ').strip().lower()
