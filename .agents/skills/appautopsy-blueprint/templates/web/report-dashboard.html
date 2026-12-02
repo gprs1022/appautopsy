@@ -1984,6 +1984,7 @@
           <p><strong>IAP:</strong> ${escapeHTML(sm.iap_range || "N/A")} | <strong>Updated:</strong> ${escapeHTML(sm.last_updated || "N/A")}</p>
           ${sm.fetched_at ? `<div class="meta-label">Fetched: ${escapeHTML(sm.fetched_at)}</div>` : ""}
           <p><strong>Layer A · cited monthly revenue</strong><br>${cited?.source_ref ? escapeHTML(cited.monthly_gross_usd) + " USD · " + escapeHTML(cited.source_ref) : "Unavailable"}</p>
+          ${modeled?.status === "modeled_estimate" ? `<p><strong>Estimated MRR / ARR (${escapeHTML(modeled.model_type || "iap")}):</strong><br>$${Number(modeled.monthly_gross_base_usd || 0).toLocaleString()}/mo MRR · $${Number(modeled.arr_base_usd ?? (modeled.monthly_gross_base_usd || 0) * 12).toLocaleString()}/yr ARR <span class="pill pill-amber">${escapeHTML(modeled.confidence || "low")}</span></p>` : ""}
           ${modeled?.status === "modeled_estimate" ? `<details><summary>Layer B · assumptions (${escapeHTML(modeled.confidence || "low-medium")})</summary><p>${escapeHTML(modeled.formula)}</p><pre class="md-box">${escapeHTML(JSON.stringify(modeled.assumptions, null, 2))}</pre></details>` : ""}
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
             ${storeLink(sm.store_url) ? `<a href="${escapeHTML(storeLink(sm.store_url))}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Open Store Listing ↗</a>` : ""}

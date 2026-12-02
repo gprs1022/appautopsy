@@ -98,6 +98,9 @@ def estimate_app_revenue(installs_min, arpu_usd, active_ratio=0.15, conversion_r
                 'monthly_gross_conservative_usd': conservative,
                 'monthly_gross_base_usd': base,
                 'monthly_gross_optimistic_usd': optimistic,
+                'arr_conservative_usd': conservative * 12,
+                'arr_base_usd': base * 12,
+                'arr_optimistic_usd': optimistic * 12,
                 'formula': 'installs_min * active_ratio * (impressions_per_mau / 1000) * ecpm_usd',
                 'assumptions': {
                     'installs_min': installs_min,
@@ -136,6 +139,9 @@ def estimate_app_revenue(installs_min, arpu_usd, active_ratio=0.15, conversion_r
             'monthly_gross_conservative_usd': conservative,
             'monthly_gross_base_usd': base,
             'monthly_gross_optimistic_usd': optimistic,
+            'arr_conservative_usd': conservative * 12,
+            'arr_base_usd': base * 12,
+            'arr_optimistic_usd': optimistic * 12,
             'formula': 'installs_min * active_ratio * conversion_rate * blended_arpu_usd',
             'assumptions': {
                 'installs_min': installs_min,
