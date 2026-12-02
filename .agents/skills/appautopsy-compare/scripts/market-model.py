@@ -79,11 +79,37 @@ def classify_feature_impact(feature_name, category, present_count, total_apps, p
     }
 
 
-def estimate_app_revenue(installs_min, arpu_usd, active_ratio=0.15, conversion_rate=0.02, cited_revenue_usd=None, source_ref=None):
+def estimate_app_revenue(installs_min, arpu_usd, active_ratio=0.15, conversion_rate=0.02, cited_revenue_usd=None, source_ref=None, has_ads=False, ecpm_usd=3.5, impressions_per_mau=18.0):
     """Produce an honest 2-layer financial estimate (Layer A cited + Layer B modeled range)."""
     layer_a = None
     if cited_revenue_usd is not None and source_ref:
         layer_a = {'monthly_gross_usd': cited_revenue_usd, 'status': 'observed', 'source_ref': source_ref}
+    if installs_min and installs_min > 0 and (not arpu_usd or arpu_usd <= 0) and has_ads:
+        active_users = installs_min * active_ratio
+        base = round(active_users * (impressions_per_mau / 1000.0) * ecpm_usd)
+        conservative = round(base * 0.45)
+        optimistic = round(base * 1.9)
+        return {
+            'layer_a_cited': layer_a,
+            'layer_b_modeled': {
+                'status': 'modeled_estimate',
+                'model_type': 'ad_supported_benchmark',
+                'confidence': 'low',
+                'monthly_gross_conservative_usd': conservative,
+                'monthly_gross_base_usd': base,
+                'monthly_gross_optimistic_usd': optimistic,
+                'formula': 'installs_min * active_ratio * (impressions_per_mau / 1000) * ecpm_usd',
+                'assumptions': {
+                    'installs_min': installs_min,
+                    'active_ratio': active_ratio,
+                    'estimated_active_users': int(active_users),
+                    'impressions_per_mau': impressions_per_mau,
+                    'ecpm_usd': ecpm_usd,
+                    'conservative_multiplier': 0.45,
+                    'optimistic_multiplier': 1.9,
+                },
+            },
+        }
     if not installs_min or not arpu_usd or installs_min <= 0 or arpu_usd <= 0:
         return {
             'layer_a_cited': layer_a,

@@ -72,6 +72,10 @@ class StoreAndMarketTests(unittest.TestCase):
         self.assertEqual(rev['layer_b_modeled']['status'], 'modeled_estimate')
         self.assertEqual(rev['layer_b_modeled']['monthly_gross_base_usd'], 30_000)
 
+        ad_rev = mm.estimate_app_revenue(installs_min=1_000_000, arpu_usd=None, has_ads=True)
+        self.assertEqual(ad_rev['layer_b_modeled']['model_type'], 'ad_supported_benchmark')
+        self.assertEqual(ad_rev['layer_b_modeled']['monthly_gross_base_usd'], 9_450)
+
         bp = mm.build_blueprint_economics(fixed_cost_usd=1500, price_usd=12, variable_cost_usd=1.5, cac_usd=18)
         self.assertEqual(bp['break_even_paying_users'], 143)
         self.assertEqual(len(bp['projections_12m']), 12)

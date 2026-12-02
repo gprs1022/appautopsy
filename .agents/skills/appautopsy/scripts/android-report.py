@@ -112,7 +112,9 @@ def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None
             pain['evidence_id'] = ev_id
         app_entry['review_pain_points'] = pains
         arpu = _extract_arpu_from_iap(sm.get('iap_range'))
-        app_entry['financial_model'] = market_mod['estimate_app_revenue'](sm.get('installs_min'), arpu)
+        perms = ' '.join(info.get('permissions') or [])
+        has_ads = bool(sm.get('has_ads')) or ('AD_ID' in perms) or ('ACCESS_ADSERVICES' in perms)
+        app_entry['financial_model'] = market_mod['estimate_app_revenue'](sm.get('installs_min'), arpu, has_ads=has_ads)
         app_entry['section_summary'].update({
             'store_url': sm.get('store_url'),
             'installs': sm.get('installs_label') or 'N/A',

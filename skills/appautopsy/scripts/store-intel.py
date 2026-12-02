@@ -68,6 +68,12 @@ def parse_play_store_html(page_html, package_id, fetched_at=None):
 
     developer = (ld.get('author') or {}).get('name') if isinstance(ld.get('author'), dict) else None
     category = ld.get('applicationCategory')
+    icon_url = ld.get('image') if isinstance(ld.get('image'), str) else None
+    if not icon_url:
+        m_icon = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page_html, re.IGNORECASE)
+        if m_icon:
+            icon_url = html.unescape(m_icon.group(1)).strip()
+    has_ads = bool(re.search(r'Contains ads', page_html, re.IGNORECASE))
     agg = ld.get('aggregateRating') or {}
     rating = float(agg['ratingValue']) if 'ratingValue' in agg else None
     rating_count = int(agg['ratingCount']) if 'ratingCount' in agg else None
@@ -107,6 +113,8 @@ def parse_play_store_html(page_html, package_id, fetched_at=None):
             'last_updated': last_updated,
             'developer': developer,
             'category': category,
+            'icon_url': icon_url,
+            'has_ads': has_ads,
         },
         'reviews': reviews,
     }
@@ -142,6 +150,7 @@ def parse_app_store_json(payload, bundle_id, fetched_at=None):
             'last_updated': item.get('currentVersionReleaseDate'),
             'developer': item.get('sellerName'),
             'category': item.get('primaryGenreName'),
+            'icon_url': item.get('artworkUrl512') or item.get('artworkUrl100'),
             'version': item.get('version'),
         },
         'reviews': [],
