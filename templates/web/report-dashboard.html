@@ -1932,15 +1932,12 @@
         const modeled = a.financial_model?.layer_b_modeled;
         return `<div class="card">
           <h3>${escapeHTML(a.name || a.package_or_url)}</h3>
-          <div class="meta-label">${escapeHTML(a.platform || "")} • ${escapeHTML(a.package_or_url || "")}</div>
           <div class="meta-label">${escapeHTML(a.platform || "")} • ${escapeHTML(a.package_or_url || "")}${sm.category ? " • " + escapeHTML(sm.category) : ""}</div>
           ${sm.developer ? `<div class="meta-label">Developer: ${escapeHTML(sm.developer)}</div>` : ""}
           <p><strong>Installs:</strong> ${escapeHTML(sm.installs_label || "N/A")} | <strong>Rating:</strong> ${escapeHTML(sm.rating || "N/A")}★ (${escapeHTML(sm.rating_count ?? "N/A")})</p>
           <p><strong>IAP:</strong> ${escapeHTML(sm.iap_range || "N/A")} | <strong>Updated:</strong> ${escapeHTML(sm.last_updated || "N/A")}</p>
           ${sm.fetched_at ? `<div class="meta-label">Fetched: ${escapeHTML(sm.fetched_at)}</div>` : ""}
           <p><strong>Layer A · cited monthly revenue</strong><br>${cited?.source_ref ? escapeHTML(cited.monthly_gross_usd) + " USD · " + escapeHTML(cited.source_ref) : "Unavailable"}</p>
-          ${modeled?.status === "modeled_estimate" ? `<details><summary>Layer B · assumptions</summary><p>${escapeHTML(modeled.formula)}</p><pre class="md-box">${escapeHTML(JSON.stringify(modeled.assumptions, null, 2))}</pre></details>` : ""}
-          ${storeLink(sm.store_url) ? `<a href="${escapeHTML(storeLink(sm.store_url))}" target="_blank" style="color:var(--accent);">Open Store Listing ↗</a>` : ""}
           ${modeled?.status === "modeled_estimate" ? `<details><summary>Layer B · assumptions (${escapeHTML(modeled.confidence || "low-medium")})</summary><p>${escapeHTML(modeled.formula)}</p><pre class="md-box">${escapeHTML(JSON.stringify(modeled.assumptions, null, 2))}</pre></details>` : ""}
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
             ${storeLink(sm.store_url) ? `<a href="${escapeHTML(storeLink(sm.store_url))}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Open Store Listing ↗</a>` : ""}
@@ -1966,8 +1963,6 @@
 
       document.getElementById("pain-points-list").innerHTML = apps.flatMap(a =>
         (a.review_pain_points || []).map(p => `<div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);">
-          <strong>${escapeHTML(a.name || a.id)}: ${escapeHTML(p.theme)}</strong> <span class="pill pill-red">${escapeHTML(p.share_pct)}%</span> ${evChips([p.evidence_id].filter(Boolean))}
-          <div class="meta-label">${escapeHTML((p.quotes || [])[0] || "")}</div>
           <strong>${escapeHTML(a.name || a.id)}: ${escapeHTML(p.theme)}</strong> <span class="pill pill-red">${escapeHTML(p.share_pct)}%${p.sample_count ? " (" + escapeHTML(p.sample_count) + ")" : ""}</span> ${evChips([p.evidence_id].filter(Boolean))}
           ${(p.quotes || []).map(q => `<div class="meta-label" style="margin-top:4px;">“${escapeHTML(q)}”</div>`).join("")}
         </div>`)
