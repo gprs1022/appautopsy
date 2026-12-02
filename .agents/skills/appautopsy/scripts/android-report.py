@@ -2,6 +2,7 @@
 import argparse
 import datetime
 import json
+import re
 import runpy
 from pathlib import Path
 
@@ -10,7 +11,16 @@ def read(path):
     return path, json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def build(artifacts_dir, output, method_paths):
+def _extract_arpu_from_iap(iap_range):
+    if not iap_range:
+        return None
+    nums = [float(x) for x in re.findall(r'(\d+(?:\.\d{1,2})?)', iap_range)]
+    if not nums:
+        return None
+    return round(min(nums[0] * 1.5, nums[-1]), 2) if len(nums) > 1 else nums[0]
+
+
+def build(artifacts_dir, output, method_paths, fetch_store=True, store_json=None):
     path, envelope = read(artifacts_dir / 'rea-package.json')
     data = envelope.get('summary', envelope)['normalized_result']
     info = data.get('summary', data)
@@ -55,11 +65,82 @@ def build(artifacts_dir, output, method_paths):
             add(symbol, f'sources/{excerpt_file}#/snippet', excerpt['snippet'],
                 'Excerpt from the selected static method. Runtime invocation was not captured.')
     add('Gameplay, paywalls and ad display', ref, '', 'This inspection covered package declarations and selected static methods. No runtime capture supplied.', 'unknown')
-    ledger = {'report_type': 'analysis', 'title': package, 'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              'build_fingerprint': {'target': package, 'platform': 'android', 'version': info.get('version_name'), 'sha256': base['sha256']},
-              'authenticity': {'tools_used': ['ADB', 'REA', 'headless JADX'], 'observed_pct': round(100*(len(evidence)-1)/len(evidence)),
-                               'unknown_pct': round(100/len(evidence)), 'inferred_pct': 0},
-              'apps': [{'id':package,'name':package,'platform':'android','package_or_url':package}], 'evidence':evidence}
+
+    app_entry = {
+        'id': package,
+        'name': package,
+        'platform': 'android',
+        'package_or_url': package,
+        'section_summary': {
+            'version': info.get('version_name') or 'unknown',
+            'target_sdk': str(info.get('target_sdk') or 'unknown'),
+            'permissions_count': len(info.get('permissions') or []),
+            'artifacts_count': len(artifacts),
+            'sha256_short': base['sha256'][:12],
+        },
+    }
+    tools_used = ['ADB', 'REA', 'headless JADX']
+    tools_unavailable = []
+
+    store_data = None
+    if store_json is not None:
+        _, store_data = read(store_json)
+    elif fetch_store:
+        store_mod = runpy.run_path(str(Path(__file__).with_name('store-intel.py')))
+        store_data = store_mod['fetch_play_store'](package)
+
+    if store_data and store_data.get('status') == 'observed':
+        tools_used.append('Play Store')
+        sm = store_data.get('store_metrics') or {}
+        app_entry['name'] = store_data.get('name') or package
+        app_entry['store_metrics'] = sm
+        store_ev = add(
+            'Google Play Store listing',
+            sm.get('store_url') or f'https://play.google.com/store/apps/details?id={package}',
+            json.dumps(sm, indent=2, ensure_ascii=False),
+            f"Public Play Store snapshot fetched at {sm.get('fetched_at', 'unknown')}.",
+        )
+        market_mod = runpy.run_path(str(Path(__file__).with_name('market-model.py')))
+        pains = market_mod['cluster_review_pain_points'](store_data.get('reviews') or [])
+        for pain in pains:
+            ev_id = add(
+                f"Play Store 1-2 star theme: {pain['theme']}",
+                sm.get('store_url') or package,
+                '\n'.join(pain.get('quotes') or []),
+                f"Sampled {pain.get('sample_count', 0)} negative review(s) from public Play Store listing.",
+            )
+            pain['evidence_id'] = ev_id
+        app_entry['review_pain_points'] = pains
+        arpu = _extract_arpu_from_iap(sm.get('iap_range'))
+        app_entry['financial_model'] = market_mod['estimate_app_revenue'](sm.get('installs_min'), arpu)
+        app_entry['section_summary'].update({
+            'store_url': sm.get('store_url'),
+            'installs': sm.get('installs_label') or 'N/A',
+            'rating': f"{sm.get('rating')} ({sm.get('rating_count')})" if sm.get('rating') else 'N/A',
+            'iap_range': sm.get('iap_range') or 'Free / None observed',
+            'top_pain_point': pains[0]['theme'] if pains else 'None sampled',
+            'store_evidence_id': store_ev,
+        })
+    elif fetch_store or store_json is not None:
+        tools_unavailable.append('Play Store')
+
+    obs_count = sum(1 for e in evidence if e['status'] == 'observed')
+    unk_count = len(evidence) - obs_count
+    ledger = {
+        'report_type': 'analysis',
+        'title': f"{app_entry['name']} ({package})" if app_entry['name'] != package else package,
+        'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'build_fingerprint': {'target': package, 'platform': 'android', 'version': info.get('version_name'), 'sha256': base['sha256']},
+        'authenticity': {
+            'tools_used': tools_used,
+            'tools_unavailable': tools_unavailable,
+            'observed_pct': round(100 * obs_count / len(evidence)),
+            'unknown_pct': round(100 * unk_count / len(evidence)),
+            'inferred_pct': 0,
+        },
+        'apps': [app_entry],
+        'evidence': evidence,
+    }
     output.mkdir(parents=True, exist_ok=True)
     ledger_path = output / 'evidence-ledger.json'
     md_path = output / 'report.md'
@@ -78,5 +159,7 @@ if __name__ == '__main__':
     parser.add_argument('--artifacts', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--method', type=Path, action='append', default=[])
+    parser.add_argument('--no-store', action='store_true', help='Skip live Play Store lookup')
+    parser.add_argument('--store-json', type=Path, help='Optional pre-fetched store-intel JSON')
     args = parser.parse_args()
-    print(build(args.artifacts, args.out, args.method))
+    print(build(args.artifacts, args.out, args.method, fetch_store=not args.no_store, store_json=args.store_json))

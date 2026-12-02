@@ -1471,6 +1471,15 @@
     </section>
 
     <section id="tab-impact" class="tab-panel">
+      <div class="card" id="section-compare-card" style="display:none;">
+        <h3>Section-by-Section Real Data Comparison</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead id="section-compare-head"></thead>
+            <tbody id="section-compare-body"></tbody>
+          </table>
+        </div>
+      </div>
       <div class="card">
         <div
           style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -1563,6 +1572,10 @@
       <div class="card">
         <h3>Grounded MVP Scope (Linked to Competitor Gaps)</h3>
         <div id="mvp-list"></div>
+      </div>
+      <div class="card" id="growth-card">
+        <h3>App Growth Strategy &amp; ASO Action Plan</h3>
+        <div id="growth-strategy"></div>
       </div>
     </section>
 
@@ -1793,7 +1806,7 @@
         `<button class="finding" data-evidence="${escapeHTML(ev.id)}"><small>${escapeHTML(ev.id)} · ${escapeHTML(ev.status)}</small><strong>${escapeHTML(ev.title || ev.id)}</strong><small>${escapeHTML(ev.limitation || "")}</small></button>`
       ).join("");
       const tabs = {
-        "tab-impact": DATA.feature_matrix?.length,
+        "tab-impact": DATA.feature_matrix?.length || DATA.section_comparison?.length || (DATA.apps?.length >= 2),
         "tab-store": DATA.apps?.some(a => a.store_metrics || a.financial_model || a.review_pain_points?.length),
         "tab-blueprint": DATA.blueprint
       };
@@ -1894,6 +1907,32 @@
           document.getElementById("journey-diagram").textContent = diag.journey_mermaid || "Unavailable";
           document.getElementById("arch-diagram").textContent = diag.architecture_mermaid || "Unavailable";
         });
+      }
+
+      // Section-by-Section App Comparison
+      const appsForCompare = DATA.apps || [];
+      let secRows = DATA.section_comparison || [];
+      if (!secRows.length && appsForCompare.length >= 2) {
+        const defs = [
+          ["Store Traction", "Play Store Installs", a => a.store_metrics?.installs_label || "N/A"],
+          ["Store Traction", "Rating & Reviews", a => a.store_metrics?.rating ? `${a.store_metrics.rating}★ (${a.store_metrics.rating_count ?? 0})` : "N/A"],
+          ["Store Traction", "IAP Range", a => a.store_metrics?.iap_range || "Free / None observed"],
+          ["User Reviews", "Top 1-2★ Pain Point", a => a.review_pain_points?.[0]?.theme || "None sampled"],
+          ["Financials", "Base Monthly Gross (Modeled)", a => a.financial_model?.layer_b_modeled?.monthly_gross_base_usd != null ? `$${a.financial_model.layer_b_modeled.monthly_gross_base_usd}` : "Insufficient inputs"],
+        ];
+        secRows = defs.map(([section, metric, fn]) => {
+          const values = {};
+          appsForCompare.forEach(a => { values[a.name || a.package_or_url || a.id] = fn(a); });
+          return { section, metric, values };
+        });
+      }
+      if (secRows.length) {
+        const appNames = Object.keys(secRows[0].values || {});
+        document.getElementById("section-compare-card").style.display = "block";
+        document.getElementById("section-compare-head").innerHTML = `<tr><th>Section</th><th>Metric</th>${appNames.map(n => `<th>${escapeHTML(n)}</th>`).join("")}</tr>`;
+        document.getElementById("section-compare-body").innerHTML = secRows.map(r =>
+          `<tr><td><span class="pill pill-accent">${escapeHTML(r.section)}</span></td><td><strong>${escapeHTML(r.metric)}</strong></td>${appNames.map(n => `<td>${escapeHTML((r.values || {})[n] ?? "-")}</td>`).join("")}</tr>`
+        ).join("");
       }
 
       // Feature & Logic Matrix
@@ -2012,6 +2051,18 @@
           <div class="meta-label">${escapeHTML(m.rationale || "")}</div>
         </div>
       `).join("") || "<p>No blueprint MVP items provided.</p>";
+
+      const gs = bp.growth_strategy || {};
+      const gsBlocks = [
+        ["ASO & Store Listing", gs.aso_keywords || gs.aso],
+        ["Acquisition Channels", gs.acquisition],
+        ["Retention & Engagement", gs.retention],
+        ["Monetization Optimization", gs.monetization],
+        ["30 / 60 / 90-Day Roadmap", gs.roadmap_30_60_90 || gs.roadmap],
+      ].filter(([, val]) => val && (!Array.isArray(val) || val.length));
+      document.getElementById("growth-strategy").innerHTML = gsBlocks.length
+        ? `<div class="grid-2">${gsBlocks.map(([title, val]) => `<div class="card" style="margin:0;background:var(--surface-2);"><strong>${escapeHTML(title)}</strong>${Array.isArray(val) ? `<ul style="margin:8px 0 0;padding-left:18px;">${val.map(x => `<li>${escapeHTML(typeof x === "object" ? JSON.stringify(x) : x)}</li>`).join("")}</ul>` : `<p style="margin:8px 0 0;">${escapeHTML(String(val))}</p>`}</div>`).join("")}</div>`
+        : "<p class='meta-label'>Run /appautopsy-blueprint to populate ASO, retention, monetization, and 30/60/90-day growth strategy.</p>";
 
       const econ = bp.economics || {};
       const slPrice = document.getElementById("sl-price");

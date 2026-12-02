@@ -42,6 +42,7 @@ Use this skill when the user runs `/appautopsy-blueprint` or asks to design a ne
 3. **Market Potential & Grounded Impact**:
    - **Opportunity Scorecard**: Score Demand Strength, Competition Difficulty, User Dissatisfaction (`1★–2★` review pain-point share), and Monetization Clarity with cited sources.
    - **Evidence-Linked MVP**: Tie every *Must-Have* feature to an observed competitor gap or high-impact business rule from `appautopsy-compare`.
+   - **App Growth Strategy (`blueprint.growth_strategy`)**: Provide actionable, evidence-backed growth recommendations: ASO & Store Listing fixes (`aso_keywords`), Acquisition channels (`acquisition`), Retention & engagement hooks (`retention`), Monetization & ad-balance optimization (`monetization`), and a 30/60/90-day roadmap (`roadmap_30_60_90`).
 
 4. **Deliverable**:
    - Write `report.md` matching `templates/new-app-blueprint.md` and `evidence-ledger.json` (with 12-month projections and unit economics from `scripts/market-model.py`), then render the interactive localhost dashboard with live break-even sliders (`python scripts/render-report.py --strict --ledger <ledger.json> --md <report.md> --out <report-dir>`).

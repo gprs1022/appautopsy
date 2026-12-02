@@ -42,6 +42,21 @@ def compose(paths):
         result['sources'].append({'ledger': str(path), 'build_fingerprint': fp})
     if len(seen) < 2:
         raise ValueError('Select at least two different saved analyses')
+    section_rows = []
+    if result['apps']:
+        sections = [
+            ('Identity & Build', 'Version / Target SDK', lambda a: f"{(a.get('section_summary') or {}).get('version', 'n/a')} (SDK {(a.get('section_summary') or {}).get('target_sdk', 'n/a')})"),
+            ('Store Traction', 'Play Store Installs', lambda a: (a.get('store_metrics') or {}).get('installs_label') or 'N/A'),
+            ('Store Traction', 'Rating & Reviews', lambda a: f"{(a.get('store_metrics') or {}).get('rating')}★ ({(a.get('store_metrics') or {}).get('rating_count', 0)})" if (a.get('store_metrics') or {}).get('rating') else 'N/A'),
+            ('Store Traction', 'IAP Pricing Range', lambda a: (a.get('store_metrics') or {}).get('iap_range') or 'Free / None observed'),
+            ('Permissions & Surface', 'Declared Permissions', lambda a: str((a.get('section_summary') or {}).get('permissions_count', 'N/A'))),
+            ('User Reviews', 'Top 1-2★ Pain Point', lambda a: (a.get('review_pain_points') or [{}])[0].get('theme') or 'None sampled'),
+            ('Financials (Modeled)', 'Base Monthly Gross (USD)', lambda a: f"${(a.get('financial_model') or {}).get('layer_b_modeled', {}).get('monthly_gross_base_usd'):,}" if (a.get('financial_model') or {}).get('layer_b_modeled', {}).get('monthly_gross_base_usd') is not None else 'Insufficient inputs'),
+        ]
+        for sec, metric, getter in sections:
+            values = {a.get('name') or a.get('package_or_url') or a.get('id'): getter(a) for a in result['apps']}
+            section_rows.append({'section': sec, 'metric': metric, 'values': values})
+    result['section_comparison'] = section_rows
     return result
 
 
