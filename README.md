@@ -34,7 +34,9 @@
 ## 🎬 Demo Video & Agensi.io Listing
 
 - **Agensi.io Skill Page:** [agensi.io/skills/appautopsy](https://www.agensi.io/skills/appautopsy)
-- **Full HD Walkthrough (1080p MP4 + Subtitles):** [Watch / Download `demo-video/renders/hd.mp4`](demo-video/renders/hd.mp4) ([`hd.srt`](demo-video/renders/hd.srt))
+- **Full HD Walkthrough (1080p MP4 + Subtitles):** [Download `hd.mp4`](demo-video/renders/hd.mp4) ([`hd.srt`](demo-video/renders/hd.srt))
+
+https://github.com/gprs1022/appautopsy/raw/main/demo-video/renders/hd.mp4
 
 ---
 
