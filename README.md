@@ -231,9 +231,10 @@ Type:
 ```
 Provide the app package ID or APK file path. AppAutopsy will:
 1. Verify assessment authorization and confirm the target boundary.
-2. Inspect the APK structure (manifest, activities, services, permissions, network security configs).
-3. If [REA](https://github.com/morluto/rea) is connected, leverage advanced decompilation tools (`inspect_android_package`, focused class/method analyzers).
-4. Generate a comprehensive **Application Analysis Report** saved in your project workspace using `templates/app-analysis-report.md`.
+2. Inspect the APK structure (manifest, permissions, runtime engine—Unity IL2CPP, Flutter, React Native, Cocos2d, or Native—and SDK indicators such as AdMob, AppLovin, Firebase, and Billing).
+3. If [REA](https://github.com/morluto/rea) is connected, leverage engine-aware decompilation (`inspect_android_package`, `inspect_il2cpp_metadata`, `identify_flutter_build`, etc.), and save inspected/decompiled sources app-wise under `<report-dir>/decompiled/` (gitignored).
+4. Fetch public Google Play / App Store metadata (app icon, store URL, installs, rating, `1★–2★` review pain points) and compute transparent 2-layer MRR/ARR estimates.
+5. Generate `report.md`, `evidence-ledger.json`, and the localhost interactive `index.html` dashboard.
 
 ---
 
@@ -244,10 +245,9 @@ Type:
 /appautopsy-compare
 ```
 Specify the apps to contrast (e.g., `App A vs App B`). AppAutopsy builds:
-- A standardized **Feature Matrix** (`present`, `partial`, `not observed`, `unknown`).
-- Side-by-side journey comparison (Onboarding, Checkout, Error Recovery).
-- UX ergonomics and friction analysis.
-- Differentiator highlights and traps to avoid.
+- A **Section-by-Section Real Data Comparison** (*Identity & Build*, *Runtime Engine & SDKs*, *Store Traction*, *Permissions*, *1★–2★ Pain Points*, *Modeled MRR/ARR*).
+- A **Feature & Business Logic Market Impact Matrix** (`Growth Driver`, `Table Stakes`, `High-Friction Risk`, `Low Impact`) with status (`present`, `partial`, `not observed`, `unknown`).
+- Side-by-side journey, UX friction, and architecture comparisons.
 
 ---
 
@@ -258,24 +258,31 @@ Type:
 /appautopsy-blueprint
 ```
 AppAutopsy synthesizes all observed market evidence and constructs:
-- **Product Thesis**: Core value proposition and market wedge.
-- **MoSCoW MVP Roadmap**: Strict categorization of *Must-Have*, *Should-Have*, and *Later*.
-- **Technical Architecture**: Frontend client stack, backend services, database schema, offline caching.
-- **Economic Feasibility Model**:
+- **Product Thesis & Opportunity Scorecard**: Demand Strength, Competition Difficulty, User Dissatisfaction, Monetization Clarity, and cited **TAM / SAM / SOM**.
+- **MoSCoW MVP Roadmap**: Evidence-linked *Must-Have*, *Should-Have*, and *Later* scope.
+- **App Growth Strategy & ASO Action Plan**: Store listing & ASO keywords, acquisition channels, retention hooks, monetization/ad balance, and a 30/60/90-day roadmap.
+- **Technical Architecture & Economic Feasibility Model**:
   - Conservative, Base, and Optimistic 12-month projections.
-  - Fixed monthly operating expenses (cloud hosting, APIs, distribution).
-  - Break-Even customer formula:
+  - Fixed monthly operating expenses, variable costs, and interactive break-even formula:
     $$\text{Paying Customers Needed} = \frac{\text{Monthly Fixed Costs}}{\text{Price per User} - \text{Variable Cost per User}}$$
 
 ### 5. Localhost Visual Dashboard & Dual Output (`report.md` + `index.html`)
 
-Every completed analysis, comparison, or blueprint can emit `report.md` alongside `evidence-ledger.json` and an interactive `index.html` served locally:
+Every completed analysis, comparison, or blueprint emits `report.md` alongside `evidence-ledger.json` and an interactive `index.html` served locally:
 
 ```bash
 python scripts/render-report.py --ledger path/to/evidence-ledger.json --md path/to/report.md --out path/to/output-dir
 ```
 
-The dashboard includes Mermaid.js journey/state/architecture graphs, Chart.js coverage/impact/revenue charts, a clickable `[EV-xx]` Evidence Drawer, live Break-Even/CAC sliders, and Print/PDF export.
+The enterprise dashboard includes the AppAutopsy brand header, Play Store app icons, Mermaid.js journey/state/architecture graphs, Chart.js coverage/impact/revenue charts, a clickable `[EV-xx]` Evidence Drawer, live Break-Even/CAC sliders, a **Formatted Markdown Document Viewer** (with Raw toggle, Copy `.md`, and Download `.md`), and Print/PDF export.
+
+### 6. Packaging Standalone Skills for Agensi.io
+
+To rebuild the self-contained `.zip` packages under `dist/agensi/` (`appautopsy.zip`, `appautopsy-discover.zip`, `appautopsy-compare.zip`, `appautopsy-blueprint.zip`):
+
+```bash
+python scripts/package-skills.py
+```
 
 ---
 
