@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#0a1322"/>
+  <rect x="240" y="150" width="380" height="660" rx="44" fill="#111b2e" stroke="#38bdf8" stroke-width="6"/>
+  <rect x="275" y="210" width="310" height="540" rx="20" fill="#07101f"/>
+  <text x="315" y="310" fill="#38bdf8" font-family="sans-serif" font-size="30" font-weight="bold">USB Debugging</text>
+  <text x="315" y="370" fill="#22c55e" font-family="monospace" font-size="26">ADB Connected</text>
+  <rect x="720" y="180" width="960" height="580" rx="24" fill="#131c2e" stroke="#263248" stroke-width="3"/>
+  <text x="780" y="260" fill="#38bdf8" font-family="monospace" font-size="36" font-weight="bold">/ax-d  (AppAutopsy Discover)</text>
+  <text x="780" y="350" fill="#e2e8f0" font-family="monospace" font-size="28">1. com.block.juggle           v11.0.9   [APK Ready]</text>
+  <text x="780" y="420" fill="#e2e8f0" font-family="monospace" font-size="28">2. com.blockpuzzle.jewel      v4.2.1    [APK Ready]</text>
+  <text x="780" y="490" fill="#22c55e" font-family="monospace" font-size="28">3. com.gprstech.blockpuzzel   v1.0.2    [APK Ready]</text>
+  <rect x="0" y="840" width="1920" height="240" fill="#070c16"/>
+</svg>

@@ -1,0 +1,126 @@
+{
+  "title": "AppAutopsy — Evidence-Led App Intelligence Demo",
+  "aspect": "16:9",
+  "quality": "hd",
+  "fps": 30,
+  "characters": {
+    "meera": {
+      "name": "Meera",
+      "rig": "sprite",
+      "sprite": "assets/meera.svg",
+      "mouth": [0.5, 0.30],
+      "voice": "kokoro:af_heart",
+      "pitch": 0.0,
+      "speed": 1.0
+    },
+    "veer": {
+      "name": "Veer",
+      "rig": "sprite",
+      "sprite": "assets/veer.svg",
+      "mouth": [0.5, 0.30],
+      "voice": "kokoro:am_michael",
+      "pitch": 0.0,
+      "speed": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene1",
+      "title": "The Problem: Guessing vs Proof",
+      "backdropSvg": "assets/bg_scene1.svg",
+      "ambient": "none",
+      "placements": [
+        { "character": "veer", "fromX": 0.12, "x": 0.25, "facing": "right", "pose": "thinking" },
+        { "character": "meera", "fromX": 0.88, "x": 0.74, "facing": "left", "pose": "pointing" }
+      ],
+      "lines": [
+        { "who": "veer", "text": "Building a new app takes weeks of competitor research. And when I ask normal AI tools how top apps work, they just guess and invent numbers." },
+        { "who": "meera", "text": "That is exactly why we built AppAutopsy. Every single claim is backed by real code, store proof, and an evidence ledger—never guesswork." }
+      ]
+    },
+    {
+      "id": "scene2",
+      "title": "One-Command Install & Doctor",
+      "backdropSvg": "assets/bg_scene2.svg",
+      "ambient": "sparkles",
+      "placements": [
+        { "character": "meera", "fromX": 0.2, "x": 0.22, "facing": "right", "pose": "happy" },
+        { "character": "veer", "fromX": 0.85, "x": 0.78, "facing": "left", "pose": "pointing" }
+      ],
+      "lines": [
+        { "who": "meera", "text": "Setup takes one common command on Windows, macOS, or Linux: python install appautopsy. It installs all four skills plus fast slash aliases." },
+        { "who": "veer", "text": "Then run python doctor appautopsy to verify Python, ADB, JADX CLI, and REA MCP registration in one clean diagnostic screen." }
+      ]
+    },
+    {
+      "id": "scene3",
+      "title": "Android Device Discovery (/ax-d)",
+      "backdropSvg": "assets/bg_scene3.svg",
+      "ambient": "none",
+      "placements": [
+        { "character": "veer", "fromX": 0.18, "x": 0.22, "facing": "right", "pose": "surprised" },
+        { "character": "meera", "fromX": 0.78, "x": 0.78, "facing": "left", "pose": "happy" }
+      ],
+      "lines": [
+        { "who": "veer", "text": "Let us test it on a real Android phone. I just run slash ax-d in my IDE chat." },
+        { "who": "meera", "text": "AppAutopsy safely enumerates third-party packages via ADB, shows exact versions and APK paths, and never touches private sandbox data." }
+      ]
+    },
+    {
+      "id": "scene4",
+      "title": "Deep Code, Engine & SDK X-Ray (/ax)",
+      "backdropSvg": "assets/bg_scene4.svg",
+      "ambient": "fireflies",
+      "placements": [
+        { "character": "meera", "fromX": 0.22, "x": 0.24, "facing": "right", "pose": "pointing" },
+        { "character": "veer", "fromX": 0.76, "x": 0.76, "facing": "left", "pose": "happy" }
+      ],
+      "lines": [
+        { "who": "meera", "text": "Next, slash ax runs engine-aware inspection. It detects Unity IL2CPP, Flutter, React Native, or Native Android, plus AdMob, Firebase, and billing SDKs." },
+        { "who": "veer", "text": "And it saves decompiled sources app-wise inside a gitignored decompiled folder, tagging every finding as observed, inferred, or unknown." }
+      ]
+    },
+    {
+      "id": "scene5",
+      "title": "Play Store Proof & 2-Layer MRR/ARR (/ax-c)",
+      "backdropSvg": "assets/bg_scene5.svg",
+      "ambient": "none",
+      "placements": [
+        { "character": "veer", "fromX": 0.24, "x": 0.24, "facing": "right", "pose": "pointing" },
+        { "character": "meera", "fromX": 0.76, "x": 0.76, "facing": "left", "pose": "happy" }
+      ],
+      "lines": [
+        { "who": "veer", "text": "With slash ax-c, AppAutopsy grabs real Play Store URLs, app icons, install brackets, ratings, and mines one and two star reviews for user pain points." },
+        { "who": "meera", "text": "It also calculates honest two-layer MRR and ARR estimates—separating verified facts from transparent userbase benchmarks." }
+      ]
+    },
+    {
+      "id": "scene6",
+      "title": "Enterprise Localhost Dashboard & Growth Blueprint (/ax-b)",
+      "backdropSvg": "assets/bg_scene6.svg",
+      "ambient": "sparkles",
+      "placements": [
+        { "character": "veer", "fromX": 0.22, "x": 0.22, "facing": "right", "pose": "happy" },
+        { "character": "meera", "fromX": 0.78, "x": 0.78, "facing": "left", "pose": "pointing" }
+      ],
+      "lines": [
+        { "who": "veer", "text": "Every run outputs clean Markdown plus an offline-ready localhost dashboard with Mermaid state graphs, clickable evidence drawers, and a formatted document viewer." },
+        { "who": "meera", "text": "And slash ax-b gives you a grounded MVP scope, ASO growth roadmap, and live break-even sliders to test your product potential." }
+      ]
+    },
+    {
+      "id": "scene7",
+      "title": "Get AppAutopsy Today",
+      "backdropSvg": "assets/bg_scene7.svg",
+      "ambient": "stars",
+      "placements": [
+        { "character": "meera", "fromX": 0.30, "x": 0.30, "facing": "right", "pose": "happy" },
+        { "character": "veer", "fromX": 0.70, "x": 0.70, "facing": "left", "pose": "happy" }
+      ],
+      "lines": [
+        { "who": "meera", "text": "Stop guessing how apps win. Build with proof using AppAutopsy." },
+        { "who": "veer", "text": "Get the skill today on Agensi dot io or explore the open-source repo on GitHub." }
+      ]
+    }
+  ]
+}

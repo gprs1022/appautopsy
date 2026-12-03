@@ -13,7 +13,7 @@
   <a href="https://github.com/gprs1022/appautopsy"><img src="https://img.shields.io/badge/GitHub-gprs1022%2Fappautopsy-blue?logo=github" alt="GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <a href="plugin.json"><img src="https://img.shields.io/badge/Antigravity-Plugin%20v0.1.0-cyan.svg" alt="Antigravity Plugin"></a>
-  <a href="https://www.agensi.io/"><img src="https://img.shields.io/badge/Agensi.io-Skills-purple.svg" alt="Agensi.io Skills"></a>
+  <a href="https://www.agensi.io/skills/appautopsy"><img src="https://img.shields.io/badge/Agensi.io-appautopsy-purple.svg" alt="Agensi.io Skills"></a>
   <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web-orange.svg" alt="Platforms">
 </p>
 
@@ -28,6 +28,13 @@
 - 💼 **Reverse Business Logic**: Map actor permissions, validation rules, state machines, and monetization mechanisms.
 - ⚖️ **Cross-App Comparison**: Build normalized feature matrices comparing competing products.
 - 🚀 **Product Blueprinting**: Synthesize market intelligence into a production-ready MVP scope, system architecture, and economic feasibility model with break-even calculations.
+
+---
+
+## 🎬 Demo Video & Agensi.io Listing
+
+- **Agensi.io Skill Page:** [agensi.io/skills/appautopsy](https://www.agensi.io/skills/appautopsy)
+- **Full HD Walkthrough (1080p MP4 + Subtitles):** [Watch / Download `demo-video/renders/hd.mp4`](demo-video/renders/hd.mp4) ([`hd.srt`](demo-video/renders/hd.srt))
 
 ---
 

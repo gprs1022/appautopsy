@@ -14,3 +14,8 @@ dist/
 decompiled/
 __pycache__/
 *.pyc
+demo-video/renders/cache/
+demo-video/renders/tmp*/
+demo-video/renders/audio/
+demo-video/renders/assets/
+demo-video/assets/char_*.png

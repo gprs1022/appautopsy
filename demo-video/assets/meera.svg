@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Female character illustration">
+  
+  <ellipse cx="120" cy="342" rx="46" ry="9" fill="#000000" opacity="0.12" />
+
+  
+  <g id="hair-back">
+    <path d="M 72 95 C 64 132 58 176 68 206 C 86 216 154 216 172 206 C 182 176 176 132 168 95 C 165 50 148 34 120 34 C 92 34 75 50 72 95 Z" fill="#3B2820" />
+  </g>
+
+  
+  <g id="legs">
+    <rect x="98" y="254" width="16" height="72" rx="8" fill="#F4C2A1" />
+    <rect x="126" y="254" width="16" height="72" rx="8" fill="#F4C2A1" />
+    
+    <rect x="98" y="254" width="16" height="14" fill="#DFAA87" />
+    <rect x="126" y="254" width="16" height="14" fill="#DFAA87" />
+
+    
+    <path d="M 94 322 C 94 316 116 316 116 322 L 116 334 C 116 338 88 338 88 332 C 88 327 92 325 94 322 Z" fill="#2D3142" />
+    <rect x="88" y="332" width="28" height="4" rx="2" fill="#FFFFFF" />
+
+    
+    <path d="M 124 322 C 124 316 146 316 146 322 C 148 325 152 327 152 332 C 152 338 124 338 124 334 Z" fill="#2D3142" />
+    <rect x="124" y="332" width="28" height="4" rx="2" fill="#FFFFFF" />
+  </g>
+
+  
+  <g id="arms">
+    <path d="M 88 158 C 72 176 68 206 74 232" stroke="#F4C2A1" stroke-width="14" stroke-linecap="round" fill="none" />
+    <path d="M 152 158 C 168 176 172 206 166 232" stroke="#F4C2A1" stroke-width="14" stroke-linecap="round" fill="none" />
+    <circle cx="74" cy="235" r="7.5" fill="#F4C2A1" />
+    <circle cx="166" cy="235" r="7.5" fill="#F4C2A1" />
+  </g>
+
+  
+  <g id="outfit">
+    
+    <rect x="111" y="122" width="18" height="28" rx="8" fill="#E8B28E" />
+    <path d="M 111 128 Q 120 136 129 128 L 129 135 Q 120 142 111 135 Z" fill="#D49A76" />
+
+    
+    <path d="M 92 146 C 80 150 74 166 72 180 L 88 184 L 96 164 Z" fill="#FF6B6B" />
+    <path d="M 148 146 C 160 150 166 166 168 180 L 152 184 L 144 164 Z" fill="#FF6B6B" />
+    <path d="M 92 146 Q 120 154 148 146 L 145 204 L 95 204 Z" fill="#FF6B6B" />
+    <path d="M 105 145 Q 120 158 135 145" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M 94 202 L 146 202 L 160 264 Q 120 272 80 264 Z" fill="#3D5A80" />
+    <rect x="93" y="200" width="54" height="8" rx="3" fill="#293241" />
+    <line x1="108" y1="210" x2="102" y2="265" stroke="#293241" stroke-width="1.5" opacity="0.35" />
+    <line x1="132" y1="210" x2="138" y2="265" stroke="#293241" stroke-width="1.5" opacity="0.35" />
+  </g>
+
+  
+  <g id="head">
+    
+    <circle cx="80" cy="96" r="8" fill="#E8B28E" />
+    <circle cx="160" cy="96" r="8" fill="#E8B28E" />
+    <circle cx="79" cy="103" r="2.5" fill="#FFD166" />
+    <circle cx="161" cy="103" r="2.5" fill="#FFD166" />
+
+    
+    <path d="M 82 88 C 82 58 98 46 120 46 C 142 46 158 58 158 88 C 158 114 140 132 120 132 C 100 132 82 114 82 88 Z" fill="#F4C2A1" />
+
+    
+    <ellipse cx="96" cy="104" rx="7" ry="4" fill="#FF8FA3" opacity="0.45" />
+    <ellipse cx="144" cy="104" rx="7" ry="4" fill="#FF8FA3" opacity="0.45" />
+
+    
+    <ellipse cx="102" cy="92" rx="5" ry="6" fill="#2B2D42" />
+    <circle cx="100.5" cy="90" r="2" fill="#FFFFFF" />
+    <path d="M 96 89 L 93 86" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round" />
+
+    <ellipse cx="138" cy="92" rx="5" ry="6" fill="#2B2D42" />
+    <circle cx="136.5" cy="90" r="2" fill="#FFFFFF" />
+    <path d="M 144 89 L 147 86" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round" />
+
+    
+    <path d="M 94 81 Q 102 77 109 80" stroke="#3B2820" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <path d="M 131 80 Q 138 77 146 81" stroke="#3B2820" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M 120 96 Q 118 102 121 104" stroke="#D49A76" stroke-width="2" stroke-linecap="round" fill="none" />
+    <path d="M 111 112 Q 120 120 129 112" stroke="#C85A5A" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  </g>
+
+  
+  <g id="hair-front">
+    <path d="M 78 88 C 78 52 96 36 120 36 C 144 36 162 52 162 88 C 156 76 146 66 134 62 C 118 72 96 76 78 88 Z" fill="#4A3228" />
+    <path d="M 96 52 Q 120 42 144 52" stroke="#6B4C3E" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6" />
+  </g>
+</svg>
